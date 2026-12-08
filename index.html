@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas de Northwyn</title>
+<meta name="claude:search" content="Atlas interactivo de exploración para un MMORPG isométrico de fantasía, con mapas de nueve regiones. Se ven los puntos de interés y los secretos sobre el mapa del juego, se filtran, buscan y marcan como completados, con zoom y arrastre. Estilo de interfaz de juego pixel art en azul noche, oro y carmesí, como un rastreador de coleccionables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Jersey+20&family=Jersey+25&display=swap" rel="stylesheet">
+<style>
+/* VOICE: la propia interfaz del juego: pixel art, noche, oro gastado; una herramienta, no un póster.
+   IDEA: un panel del juego abierto sobre el mapa, con marcos dorados de píxel y botones carmesí.
+   PICTURE: el mapa del juego ocupa casi toda la pantalla, en píxel nítido, con rombos y estrellas como en el juego.
+   COLOUR and TYPE: azul noche #0a0d16, oro #e4ab52/#f1be59, carmesí #901f30, crema #efe4cc; Jersey 25/20/15.
+   LAYOUT: barra superior con pestañas de regiones, mapa a la izquierda, diario de progreso a la derecha; en móvil se apilan. */
+:root{color-scheme:dark;--bg:#0a0d16;--bg2:#0d111e;--navy:#141827;--stone:#4a505e;--gold:#e4ab52;--goldhi:#f1be59;--goldlo:#a16d3f;--bronze:#6a453c;--out:#09060b;--crimson:#901f30;--cream:#efe4cc;--ink:#d9d2c4;--mute:#9b9588;--line:rgba(228,171,82,.25);
+  --gild:0 0 0 1px var(--out),inset 0 0 0 1px var(--bronze),inset 0 0 0 2px var(--out);
+  --frame:0 0 0 2px var(--out),0 0 0 3px var(--goldlo),0 0 0 5px var(--out);
+  --t:"Jersey 25","Trebuchet MS",sans-serif;--b:"Jersey 20","Trebuchet MS",sans-serif;--s:"Jersey 15","Trebuchet MS",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.2 var(--b);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+button,input{font-family:var(--b)}
+header{display:flex;align-items:center;gap:20px;padding:8px 18px;background:linear-gradient(#141827,#0d111e);box-shadow:0 2px 0 var(--out),0 3px 0 var(--bronze),0 5px 0 var(--out);position:relative;z-index:2}
+h1{font:34px/1 var(--t);margin:0;white-space:nowrap;background:linear-gradient(#ffe39a 0,var(--goldhi) 40%,var(--goldlo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 var(--out)) drop-shadow(0 0 1px var(--out))}
+h1{display:flex;align-items:center;gap:10px;filter:none;color:inherit;background:none}
+h1 img{height:42px;width:auto;display:block;filter:drop-shadow(0 2px 0 var(--out))}
+h1 span{font:36px/1 var(--t);padding-top:4px;background:linear-gradient(#ffe39a 0,var(--goldhi) 40%,var(--goldlo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 var(--out)) drop-shadow(0 0 1px var(--out))}
+#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:6px 4px}
+#tabs button{flex:none;background:var(--bg2);border:0;box-shadow:var(--gild);color:var(--mute);font:20px/1 var(--b);padding:9px 14px;cursor:pointer;min-height:40px}
+#tabs button:hover{color:var(--cream)}
+#tabs button[aria-pressed=true]{color:var(--cream);background:linear-gradient(#a82a3d,var(--crimson) 55%,#6e1624);box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px var(--goldhi),inset 0 0 0 2px var(--out),inset 0 3px 0 #c4485a}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+#view{position:relative;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 45%,#1a2036 0,var(--bg) 70%)}
+svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+svg image{image-rendering:pixelated}
+svg:active{cursor:grabbing}
+.lbl{font-family:var(--b);fill:var(--cream);pointer-events:none}
+.lbl.sec{fill:var(--goldhi)}
+.pin{cursor:pointer}
+.pin.done{opacity:.45}
+#tools{position:absolute;top:16px;right:16px;display:flex;flex-direction:column;gap:8px}
+.btn{background:linear-gradient(var(--navy),var(--bg2));color:var(--cream);border:0;box-shadow:var(--gild);min-width:44px;min-height:44px;font:26px/1 var(--b);cursor:pointer}
+.btn:hover{color:var(--goldhi)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--goldhi);outline-offset:3px}
+#info{position:absolute;left:18px;bottom:18px;max-width:min(400px,calc(100% - 36px));background:linear-gradient(#141827f5,#0d111ef5);box-shadow:var(--frame),0 12px 30px #000a;padding:14px 48px 16px 18px}
+#info .x{position:absolute;top:4px;right:4px;width:40px;height:40px;background:none;border:0;color:var(--mute);font:28px/1 var(--b);cursor:pointer}
+#info .x:hover{color:var(--cream)}
+#info h2{margin:0 0 4px;font:28px/1.05 var(--t);color:var(--cream)}
+#info p{margin:0 0 12px;color:var(--mute);font:18px/1.2 var(--s)}
+#info .act{background:linear-gradient(#a82a3d,var(--crimson) 55%,#6e1624);color:var(--cream);border:0;box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px var(--goldhi),inset 0 0 0 2px var(--out),inset 0 3px 0 #c4485a;padding:10px 22px;font:21px/1 var(--b);cursor:pointer;min-height:44px}
+#info .act:hover{filter:brightness(1.12)}
+#info.evinfo{max-width:min(460px,calc(100% - 36px))}
+.evtags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.evtags span{font:16px/1 var(--b);color:var(--ink);background:#0a0d16;box-shadow:0 0 0 1px #2a2f44;padding:5px 8px}
+.evtags span:first-child{color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.evrows{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 12px;font:17px/1.3 var(--s)}.evrows dt{color:var(--mute)}.evrows dd{margin:0;color:var(--ink)}
+#info .evdesc{margin:0;padding-top:12px;border-top:1px solid #a16d3f55;color:#e6dfd0;font:19px/1.45 var(--s);letter-spacing:.2px}
+#info .act.undo{background:var(--bg2);box-shadow:var(--gild);color:var(--ink)}
+aside{background:var(--bg2);overflow:auto;padding:18px;box-shadow:inset 2px 0 0 var(--out),inset 3px 0 0 var(--bronze),inset 5px 0 0 var(--out)}
+.prog{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.prog b{font:44px/1 var(--t);color:var(--goldhi);text-shadow:0 2px 0 var(--out)}
+.prog span{color:var(--mute);font-family:var(--s)}
+.bar{height:14px;background:var(--out);box-shadow:var(--gild);padding:3px;margin-bottom:16px}
+.bar i{display:block;height:100%;background:linear-gradient(var(--goldhi),var(--goldlo));box-shadow:inset 0 2px 0 #ffe39a;transition:width .4s steps(8)}
+input[type=search]{width:100%;font:20px var(--b);background:var(--bg);color:var(--cream);border:0;box-shadow:var(--gild);padding:10px 12px;margin-bottom:12px}
+input[type=search]::placeholder{color:var(--stone)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);box-shadow:var(--gild);padding:7px 12px;cursor:pointer;font:18px var(--s);color:var(--mute);min-height:38px;user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){color:var(--cream);background:var(--navy);box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px var(--gold),inset 0 0 0 2px var(--out)}
+.chip:has(input:focus-visible){outline:2px solid var(--goldhi)}
+h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+#list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:19px/1.1 var(--b);padding:8px 6px;cursor:pointer;min-height:40px}
+#list button:hover,#list button.on{background:var(--navy);color:var(--cream);box-shadow:inset 2px 0 0 var(--gold)}
+#list button.done{color:var(--stone);text-decoration:line-through}
+#list .ic{flex:none;width:18px;text-align:center;color:var(--cream)}
+#list .s .ic{color:var(--goldhi)}
+#list .boss .ic{color:#e46a74}#list .ev small{display:block;color:var(--mute);font:16px/1.2 var(--s);margin-top:2px}#list .boss small{display:block;color:var(--mute);font:16px/1.2 var(--s);margin-top:2px}
+.empty{color:var(--mute);font:18px var(--s);padding:8px}
+.note{color:var(--mute);font:17px/1.25 var(--s);margin-top:18px}
+/* Animación */
+.pin{outline:none}
+.pin .body{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out}
+.pin:hover .body,.pin:focus-visible .body{transform:scale(1.3)}
+.pin:focus-visible .body{filter:drop-shadow(0 0 3px #f1be59)}
+.pin.pop .body{animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:var(--d)}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.halo{animation:halo 2.6s ease-in-out infinite}
+@keyframes halo{50%{opacity:.35}}
+.glint{transform-box:fill-box;transform-origin:center;opacity:0;animation:glint 3.4s ease-in-out infinite;animation-delay:var(--g)}
+@keyframes glint{0%,68%,100%{opacity:0;transform:scale(.2) rotate(0)}80%{opacity:1;transform:scale(1) rotate(45deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.7);opacity:1}to{transform:scale(1.9);opacity:0}}
+.bring{transform-box:fill-box;transform-origin:center;animation:bring .9s ease-out forwards}
+@keyframes bring{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
+.spark{animation:spark .85s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.tag.in{animation:tagin .2s ease-out}
+@keyframes tagin{from{opacity:0}}
+.march{animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-20}}
+#base image.fade{animation:mapin .7s ease-out}
+@keyframes mapin{from{opacity:0;filter:brightness(1.8) saturate(.4)}}
+#info.anim{animation:infoin .28s ease-out}
+@keyframes infoin{from{opacity:0;transform:translateY(10px)}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#view::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 48%,transparent 55%,#05060c99 100%)}
+#tools,#info{z-index:3}
+.zone{position:absolute;left:50%;top:14%;transform:translateX(-50%);text-align:center;pointer-events:none;z-index:3;opacity:0;white-space:nowrap}
+.zone small{display:block;font:20px/1 var(--s);color:var(--cream);text-shadow:0 2px 0 var(--out)}
+.zone b{display:block;font:60px/1 var(--t);background:linear-gradient(#ffe39a 0,var(--goldhi) 40%,var(--goldlo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 var(--out)) drop-shadow(0 0 1px var(--out))}
+.zone::before,.zone::after{content:"";display:block;height:2px;margin:8px auto;width:70%;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.zone.show{animation:zone 2.8s ease forwards}
+@keyframes zone{0%{opacity:0;transform:translate(-50%,10px)}14%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.zone{display:none}}
+@media(max-width:760px){
+  h1 img{height:32px}h1 span{font-size:28px}
+  body{overflow:auto;height:auto}
+  header{flex-wrap:wrap;gap:4px;padding:8px 12px}
+  #tabs{flex-basis:100%}
+  main{grid-template-columns:1fr}
+  #view{height:62vh;min-height:360px}
+  aside{box-shadow:inset 0 2px 0 var(--out),inset 0 3px 0 var(--bronze),inset 0 5px 0 var(--out)}
+}
+</style>
+</head>
+<body>
+<header><h1><img src="img/northwyn-logo.png" alt="Northwyn" width="1024" height="206"><span>Atlas</span></h1><nav id="tabs" aria-label="Regiones"></nav></header>
+<main>
+<section id="view">
+  <svg id="svg" viewBox="0 0 1834 984" aria-label="Mapa"><defs>
+    <linearGradient id="landg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2a44"/><stop offset="1" stop-color="#121729"/></linearGradient>
+    <radialGradient id="bglow"><stop offset="0" stop-color="#e46a74" stop-opacity=".55"/><stop offset="1" stop-color="#e46a74" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#f1be59" stop-opacity=".55"/><stop offset="1" stop-color="#f1be59" stop-opacity="0"/></radialGradient>
+  </defs><g id="base"></g><g id="evareas" aria-hidden="true"></g><g id="pins"></g><g id="labels"></g></svg>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="zone" id="zone" aria-hidden="true"><small>Región</small><b></b></div>
+  <div id="tools"><button class="btn" id="plus" aria-label="Acercar">+</button><button class="btn" id="minus" aria-label="Alejar">−</button><button class="btn" id="reset" aria-label="Encuadrar mapa">⤢</button></div>
+  <div id="info"><h2>Elige un punto</h2><p>Toca un marcador o un nombre de la lista.</p></div>
+</section>
+<aside>
+  <div class="prog"><b id="pdone">0</b><span id="ptot">/ 0 completados</span></div>
+  <div class="bar"><i id="pbar" style="width:0"></i></div>
+  <input id="search" type="search" placeholder="Buscar descubrimiento" autocomplete="off">
+  <div class="chips">
+    <label class="chip"><input type="checkbox" id="poi" checked>◆ Puntos</label>
+    <label class="chip"><input type="checkbox" id="secret" checked><span style="color:var(--gold)">★</span> Secretos</label>
+    <label class="chip"><input type="checkbox" id="boss" checked><span style="color:#e46a74">☠</span> Jefes</label>
+    <label class="chip"><input type="checkbox" id="evon" checked><span style="color:#7fb2e5">⚑</span> Eventos</label>
+    <label class="chip"><input type="checkbox" id="hide">Ocultar completados</label>
+    <label class="chip"><input type="checkbox" id="fxon" checked>✦ Ambiente</label>
+  </div>
+  <div id="list"></div>
+  <p class="note">Pasa el ratón o toca un punto para ver su nombre. Los mapas están recreados desde los archivos de cada región: terreno, agua, bosques, caminos, muros y edificios. Tu progreso se guarda en este navegador. Herramienta de fan, no oficial.</p>
+</aside>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const maps=[{"map":"Eldoria","pois":[{"id":"old_training_yard","name":"Antiguo patio de entrenamiento","x":114.5,"y":240.5,"radius":0,"bSecret":false},{"id":"farmlands_farmstead","name":"Granja de las Tierras de Cultivo","x":182.5,"y":358.5,"radius":0,"bSecret":false},{"id":"pine_woods_woodcutters_camp","name":"Campamento de leñadores del Bosque de Pinos","x":209.5,"y":115.5,"radius":0,"bSecret":false},{"id":"hollow_tree","name":"Árbol hueco","x":308.5,"y":81.5,"radius":0,"bSecret":false},{"id":"meadows_travellers_camp","name":"Campamento de viajeros de las Praderas","x":308.5,"y":398.5,"radius":0,"bSecret":false},{"id":"meadows_watchtower","name":"Torre de vigilancia de las Praderas","x":107.5,"y":167.5,"radius":0,"bSecret":false},{"id":"mouth_of_the_cliff_cave","name":"Entrada de la cueva del acantilado","x":413.5,"y":330.5,"radius":0,"bSecret":false},{"id":"farmlands_travellers_camp","name":"Campamento de viajeros de las Tierras de Cultivo","x":200.5,"y":448.5,"radius":0,"bSecret":false},{"id":"training_grounds_obelisk","name":"Obelisco de los campos de entrenamiento","x":85.5,"y":273.5,"radius":0,"bSecret":false},{"id":"pine_woods_stone_circle","name":"Círculo de piedras del Bosque de Pinos","x":368.5,"y":133.5,"radius":0,"bSecret":false},{"id":"meadows_farmstead","name":"Granja de las Praderas","x":450.5,"y":439.5,"radius":0,"bSecret":false},{"id":"pine_woods_stone_circle_south_east","name":"Círculo de piedras del Bosque de Pinos (sureste)","x":458.5,"y":41.5,"radius":0,"bSecret":false},{"id":"pine_woods_woodcutters_camp_north_west","name":"Campamento de leñadores del Bosque de Pinos (noroeste)","x":174.5,"y":81.5,"radius":0,"bSecret":false},{"id":"meadows_watchtower_west","name":"Torre de vigilancia de las Praderas (oeste)","x":116.5,"y":474.5,"radius":0,"bSecret":false},{"id":"farmlands_windmill","name":"Molino de las Tierras de Cultivo","x":166.5,"y":367.5,"radius":0,"bSecret":false},{"id":"farmlands_woodcutters_cabin","name":"Cabaña del leñador de las Tierras de Cultivo","x":199.5,"y":344.5,"radius":0,"bSecret":false},{"id":"meadows_windmill","name":"Molino de las Praderas","x":434.5,"y":448.5,"radius":0,"bSecret":false},{"id":"meadows_woodcutters_cabin","name":"Cabaña del leñador de las Praderas","x":467.5,"y":425.5,"radius":0,"bSecret":false},{"id":"meadows_bridge","name":"Puente de las Praderas","x":336.5,"y":246.5,"radius":0,"bSecret":false},{"id":"farmlands_campsite","name":"Campamento de las Tierras de Cultivo","x":214.5,"y":327.5,"radius":0,"bSecret":false},{"id":"meadows_campsite","name":"Campamento de las Praderas","x":176.5,"y":213.5,"radius":0,"bSecret":false},{"id":"meadows_obelisk","name":"Obelisco de las Praderas","x":41.5,"y":202.5,"radius":0,"bSecret":false},{"id":"meadows_old_well","name":"Viejo pozo de las Praderas","x":456.5,"y":241.5,"radius":0,"bSecret":false},{"id":"meadows_abandoned_cart","name":"Carro abandonado de las Praderas","x":476.5,"y":233.5,"radius":0,"bSecret":false}],"city":[[239,231],[273,265]]},{"map":"Northwyn","pois":[{"id":"windmill","name":"Molino","x":263.5,"y":397.5,"radius":0,"bSecret":false},{"id":"farmstead","name":"Granja","x":275.5,"y":385.5,"radius":0,"bSecret":false},{"id":"river_wyn_bridge","name":"Puente del río Wyn","x":344.5,"y":198.5,"radius":0,"bSecret":false},{"id":"river_wyn_bridge_south","name":"Puente del río Wyn (sur)","x":337.5,"y":300.5,"radius":0,"bSecret":false},{"id":"highpine_hollow","name":"Hondonada de Highpine","x":117.5,"y":149.5,"radius":0,"bSecret":false},{"id":"crag_pines","name":"Pinos del risco","x":399.5,"y":149.5,"radius":0,"bSecret":false},{"id":"wyn_riverwood","name":"Bosque del río Wyn","x":380.5,"y":439.5,"radius":0,"bSecret":false},{"id":"kingsroad_waymark","name":"Hito del Camino Real","x":419.5,"y":325.5,"radius":0,"bSecret":false},{"id":"copper_hills","name":"Colinas de Cobre","x":96.5,"y":329.5,"radius":0,"bSecret":false},{"id":"troll_gorge_rim","name":"Borde de la Garganta del Trol","x":436.5,"y":85.5,"radius":0,"bSecret":false},{"id":"mine_yard","name":"Patio de la mina","x":117.5,"y":351.5,"radius":0,"bSecret":false},{"id":"windswept_heath","name":"Páramo azotado por el viento","x":395.5,"y":169.5,"radius":0,"bSecret":false},{"id":"mill_pond","name":"Estanque del molino","x":215.5,"y":376.5,"radius":0,"bSecret":false},{"id":"copper_crag","name":"Risco de Cobre","x":83.5,"y":317.5,"radius":0,"bSecret":false},{"id":"mine_hilltop","name":"Cima de la mina","x":89.5,"y":323.5,"radius":0,"bSecret":true},{"id":"harpy_crown","name":"Corona de las Arpías","x":387.5,"y":143.5,"radius":0,"bSecret":true}],"city":[[196,246],[318,326]]},{"map":"Shadowfen","pois":[{"id":"ruined_courtyard","name":"Patio en ruinas","x":362.5,"y":154.5,"radius":0,"bSecret":false},{"id":"ghost_ruins_cemetery","name":"Cementerio de las Ruinas Fantasmales","x":322.5,"y":214.5,"radius":0,"bSecret":false},{"id":"fungal_glade_fairy_ring","name":"Círculo de hadas del Claro Fúngico","x":134.5,"y":152.5,"radius":0,"bSecret":false},{"id":"old_crossroads","name":"Antiguo cruce","x":258.5,"y":289.5,"radius":0,"bSecret":false},{"id":"dark_woods_cemetery","name":"Cementerio del Bosque Oscuro","x":51.5,"y":447.5,"radius":0,"bSecret":false},{"id":"fungal_glade_bridge","name":"Puente del Claro Fúngico","x":197.5,"y":190.5,"radius":0,"bSecret":false},{"id":"mutant_mire_bridge","name":"Puente de la Ciénaga Mutante","x":176.5,"y":315.5,"radius":0,"bSecret":false},{"id":"mire_island","name":"Isla de la ciénaga","x":166.5,"y":389.5,"radius":0,"bSecret":false},{"id":"spider_hollow_bone_pile","name":"Montón de huesos de la Hondonada de las Arañas","x":385.5,"y":351.5,"radius":0,"bSecret":false},{"id":"dark_woods_fairy_ring","name":"Círculo de hadas del Bosque Oscuro","x":396.5,"y":81.5,"radius":0,"bSecret":false},{"id":"ruined_arch","name":"Arco en ruinas","x":153.5,"y":290.5,"radius":0,"bSecret":false},{"id":"causeway_glade","name":"Claro de la calzada","x":253.5,"y":360.5,"radius":0,"bSecret":false},{"id":"hunters_glade","name":"Claro del cazador","x":298.5,"y":239.5,"radius":0,"bSecret":false},{"id":"hidden_grove","name":"Arboleda oculta","x":59.5,"y":65.5,"radius":0,"bSecret":true},{"id":"hidden_grove_east","name":"Arboleda oculta (este)","x":447.5,"y":65.5,"radius":0,"bSecret":true},{"id":"hidden_grove_west","name":"Arboleda oculta (oeste)","x":63.5,"y":453.5,"radius":0,"bSecret":true},{"id":"hidden_grove_south","name":"Arboleda oculta (sur)","x":447.5,"y":453.5,"radius":0,"bSecret":true}],"city":[[240,413],[272,439]]},{"map":"Zharak","pois":[{"id":"sunken_city","name":"Ciudad hundida","x":389.5,"y":274.5,"radius":0,"bSecret":false},{"id":"temple_of_the_moon","name":"Templo de la Luna","x":100.5,"y":216.5,"radius":0,"bSecret":false},{"id":"temple_of_the_sun","name":"Templo del Sol","x":172.5,"y":247.5,"radius":0,"bSecret":false},{"id":"great_temple","name":"Gran templo","x":162.5,"y":392.5,"radius":0,"bSecret":false},{"id":"dune_sea_bone_pile","name":"Montón de huesos del Mar de Dunas","x":263.5,"y":56.5,"radius":0,"bSecret":false},{"id":"oasis_dunes_boulders","name":"Rocas de las Dunas del Oasis","x":478.5,"y":34.5,"radius":0,"bSecret":false},{"id":"temple_of_the_stars","name":"Templo de las Estrellas","x":80.5,"y":292.5,"radius":0,"bSecret":false},{"id":"buried_temples_bone_pile","name":"Montón de huesos de los Templos Enterrados","x":60.5,"y":255.5,"radius":0,"bSecret":false},{"id":"chamber_of_the_dunes","name":"Cámara de las Dunas","x":410.5,"y":123.5,"radius":0,"bSecret":true},{"id":"chamber_of_the_city","name":"Cámara de la Ciudad","x":437.5,"y":378.5,"radius":0,"bSecret":true},{"id":"chamber_of_the_sands","name":"Cámara de las Arenas","x":73.5,"y":362.5,"radius":0,"bSecret":true}],"city":[[242,264],[278,295]]},{"map":"Veyron","pois":[{"id":"veyron_citadel_frost_tower","name":"Torre de hielo de la Ciudadela de Veyron","x":245.5,"y":37.5,"radius":0,"bSecret":false},{"id":"veyron_citadel_frost_tower_east","name":"Torre de hielo de la Ciudadela de Veyron (este)","x":261.5,"y":37.5,"radius":0,"bSecret":false},{"id":"ice_cave","name":"Cueva de hielo","x":88.5,"y":203.5,"radius":0,"bSecret":false},{"id":"windmill","name":"Molino","x":321.5,"y":383.5,"radius":0,"bSecret":false},{"id":"shattered_bastion_ruined_watchtower","name":"Torre de vigilancia en ruinas del Bastión Quebrado","x":402.5,"y":95.5,"radius":0,"bSecret":false},{"id":"shattered_bastion_ruined_watchtower_sout","name":"Torre de vigilancia en ruinas del Bastión Quebrado (sur)","x":447.5,"y":135.5,"radius":0,"bSecret":false},{"id":"hoarfrost_river_bridge","name":"Puente del río de Escarcha","x":329.5,"y":284.5,"radius":0,"bSecret":false},{"id":"hoarfrost_river_bridge_south_east","name":"Puente del río de Escarcha (sureste)","x":403.5,"y":325.5,"radius":0,"bSecret":false},{"id":"kald_stream_bridge","name":"Puente del arroyo Kald","x":181.5,"y":338.5,"radius":0,"bSecret":false},{"id":"mirrorfrost_shore","name":"Orilla de Mirrorfrost","x":254.5,"y":244.5,"radius":0,"bSecret":false},{"id":"aqueduct_heath","name":"Páramo del acueducto","x":117.5,"y":95.5,"radius":0,"bSecret":false},{"id":"crystal_hollow_crystal_outcrop","name":"Afloramiento de cristal de la Hondonada de Cristal","x":109.5,"y":209.5,"radius":0,"bSecret":false},{"id":"citadel_courtyard","name":"Patio de la ciudadela","x":263.5,"y":71.5,"radius":0,"bSecret":false},{"id":"south_ledge","name":"Saliente sur","x":249.5,"y":469.5,"radius":0,"bSecret":false},{"id":"shattered_bastion_ruins","name":"Ruinas del Bastión Quebrado","x":405.5,"y":137.5,"radius":0,"bSecret":false},{"id":"shrine_islet","name":"Islote del santuario","x":239.5,"y":239.5,"radius":0,"bSecret":true},{"id":"crystal_islet","name":"Islote de cristal","x":271.5,"y":285.5,"radius":0,"bSecret":true}],"city":[[96,323],[140,367]]},{"map":"Vaelstorm","pois":[{"id":"the_lighthouse","name":"El faro","x":83.5,"y":67.5,"radius":0,"bSecret":false},{"id":"the_old_lighthouse","name":"El antiguo faro","x":439.5,"y":97.5,"radius":0,"bSecret":false},{"id":"sea_cave","name":"Cueva marina","x":421.5,"y":157.5,"radius":0,"bSecret":false},{"id":"sea_arch","name":"Arco marino","x":149.5,"y":464.5,"radius":0,"bSecret":false},{"id":"wreckers_cove_shipwreck","name":"Naufragio de la Cala de los Naufragios","x":113.5,"y":477.5,"radius":0,"bSecret":false},{"id":"the_sunken_flagship","name":"El buque insignia hundido","x":472.5,"y":455.5,"radius":0,"bSecret":false},{"id":"windshorn_moor_signal_fire","name":"Hoguera de señales del Páramo de Windshorn","x":328.5,"y":195.5,"radius":0,"bSecret":false},{"id":"windshorn_moor_signal_fire_west","name":"Hoguera de señales del Páramo de Windshorn (oeste)","x":168.5,"y":303.5,"radius":0,"bSecret":false},{"id":"gale_bluffs","name":"Acantilados del vendaval","x":104.5,"y":95.5,"radius":0,"bSecret":false},{"id":"saltspray_strand_landing","name":"Embarcadero de la Playa Salina","x":157.5,"y":438.5,"radius":0,"bSecret":false},{"id":"siren_shoals_beacon","name":"Baliza de los Bajíos de las Sirenas","x":356.5,"y":385.5,"radius":0,"bSecret":false},{"id":"wreckers_cove_shipwreck_north_west","name":"Naufragio de la Cala de los Naufragios (noroeste)","x":61.5,"y":470.5,"radius":0,"bSecret":false},{"id":"windshorn_moor_bridge","name":"Puente del Páramo de Windshorn","x":329.5,"y":178.5,"radius":0,"bSecret":false},{"id":"windshorn_moor_bridge_north","name":"Puente del Páramo de Windshorn (norte)","x":213.5,"y":185.5,"radius":0,"bSecret":false},{"id":"moor_pines","name":"Pinos del páramo","x":213.5,"y":235.5,"radius":0,"bSecret":false},{"id":"open_moor","name":"Páramo abierto","x":235.5,"y":311.5,"radius":0,"bSecret":false},{"id":"strand_dunes","name":"Dunas de la playa","x":119.5,"y":439.5,"radius":0,"bSecret":false},{"id":"sea_cave_plateau","name":"Meseta de la cueva marina","x":417.5,"y":111.5,"radius":0,"bSecret":false},{"id":"windshorn_moor_landing","name":"Embarcadero del Páramo de Windshorn","x":319.5,"y":342.5,"radius":0,"bSecret":false}],"city":[[240,268],[284,312]]},{"map":"Vulkareth","pois":[{"id":"obsidian_keep","name":"Fortaleza de Obsidiana","x":400.5,"y":61.5,"radius":0,"bSecret":false},{"id":"obsidian_ruins_obsidian_tower","name":"Torre de las Ruinas de Obsidiana","x":382.5,"y":57.5,"radius":0,"bSecret":false},{"id":"the_brimstone_forge","name":"La forja de azufre","x":82.5,"y":185.5,"radius":0,"bSecret":false},{"id":"magma_cave","name":"Cueva de magma","x":183.5,"y":83.5,"radius":0,"bSecret":false},{"id":"ancient_waystone","name":"Antigua piedra del camino","x":338.5,"y":258.5,"radius":0,"bSecret":false},{"id":"ash_arch","name":"Arco de ceniza","x":471.5,"y":371.5,"radius":0,"bSecret":false},{"id":"cinder_flats","name":"Llanuras de ceniza","x":149.5,"y":399.5,"radius":0,"bSecret":false},{"id":"fumarole_field","name":"Campo de fumarolas","x":329.5,"y":429.5,"radius":0,"bSecret":false},{"id":"volcano_foot","name":"Pie del volcán","x":255.5,"y":255.5,"radius":0,"bSecret":false},{"id":"red_mesa","name":"Meseta roja","x":431.5,"y":429.5,"radius":0,"bSecret":false},{"id":"pyre_caldera_bone_pile","name":"Montón de huesos de la Caldera Ardiente","x":226.5,"y":290.5,"radius":0,"bSecret":false},{"id":"smoldering_steppe_bone_pile","name":"Montón de huesos de la Estepa Humeante","x":473.5,"y":340.5,"radius":0,"bSecret":false},{"id":"obsidian_ruins_obsidian_tower_east","name":"Torre de las Ruinas de Obsidiana (este)","x":426.5,"y":55.5,"radius":0,"bSecret":false},{"id":"deadwood_grove","name":"Arboleda de árboles muertos","x":169.5,"y":469.5,"radius":0,"bSecret":false},{"id":"ruins_yard","name":"Patio de las ruinas","x":403.5,"y":81.5,"radius":0,"bSecret":false},{"id":"ashen_flats_lavafall","name":"Cascada de lava de las Llanuras Cenicientas","x":146.5,"y":254.5,"radius":0,"bSecret":false},{"id":"pyre_caldera_lavafall","name":"Cascada de lava de la Caldera Ardiente","x":292.5,"y":254.5,"radius":0,"bSecret":false}],"city":[[54,412],[102,460]]},{"map":"Morvayne","pois":[{"id":"castle_morvane","name":"Castillo Morvane","x":72.5,"y":23.5,"radius":0,"bSecret":false},{"id":"castle_morvane_black_spire","name":"Aguja negra del Castillo Morvane","x":60.5,"y":51.5,"radius":0,"bSecret":false},{"id":"the_fallen_abbey","name":"La abadía caída","x":298.5,"y":149.5,"radius":0,"bSecret":false},{"id":"bell_tower","name":"Campanario","x":316.5,"y":137.5,"radius":0,"bSecret":false},{"id":"mausoleum","name":"Mausoleo","x":142.5,"y":419.5,"radius":0,"bSecret":false},{"id":"weeping_graveyard_crypt","name":"Cripta del Cementerio Lloroso","x":179.5,"y":451.5,"radius":0,"bSecret":false},{"id":"gallows_hill","name":"Colina de las Horcas","x":104.5,"y":139.5,"radius":0,"bSecret":false},{"id":"the_barrow","name":"El túmulo","x":57.5,"y":195.5,"radius":0,"bSecret":false},{"id":"drowned_chapel","name":"Capilla ahogada","x":471.5,"y":195.5,"radius":0,"bSecret":false},{"id":"hollowroot_thicket","name":"Matorral de Hollowroot","x":299.5,"y":479.5,"radius":0,"bSecret":false},{"id":"castle_morvane_black_spire_east","name":"Aguja negra del Castillo Morvane (este)","x":98.5,"y":17.5,"radius":0,"bSecret":false},{"id":"weeping_graveyard_crypt_west","name":"Cripta del Cementerio Lloroso (oeste)","x":113.5,"y":461.5,"radius":0,"bSecret":false},{"id":"graveyard_heath","name":"Páramo del cementerio","x":149.5,"y":439.5,"radius":0,"bSecret":false},{"id":"bone_heath","name":"Páramo de huesos","x":119.5,"y":169.5,"radius":0,"bSecret":false},{"id":"castle_courtyard","name":"Patio del castillo","x":115.5,"y":61.5,"radius":0,"bSecret":false},{"id":"castle_morvane_ruins","name":"Ruinas del Castillo Morvane","x":42.5,"y":68.5,"radius":0,"bSecret":false},{"id":"fallen_abbey_ruins","name":"Ruinas de la abadía caída","x":283.5,"y":136.5,"radius":0,"bSecret":false},{"id":"castle_morvane_obelisk","name":"Obelisco del Castillo Morvane","x":145.5,"y":40.5,"radius":0,"bSecret":false},{"id":"weeping_graveyard_graves","name":"Tumbas del Cementerio Lloroso","x":125.5,"y":408.5,"radius":0,"bSecret":false},{"id":"fallen_abbey_graves","name":"Tumbas de la abadía caída","x":271.5,"y":184.5,"radius":0,"bSecret":false},{"id":"bonefield_bone_pile","name":"Montón de huesos del Campo de Huesos","x":117.5,"y":191.5,"radius":0,"bSecret":false},{"id":"fallen_abbey_bone_pile","name":"Montón de huesos de la abadía caída","x":345.5,"y":148.5,"radius":0,"bSecret":false},{"id":"castle_morvane_statue","name":"Estatua del Castillo Morvane","x":54.5,"y":35.5,"radius":0,"bSecret":false}],"city":[[424,424],[468,468]]},{"map":"Nythoria","pois":[{"id":"the_sunless_citadel","name":"La Ciudadela sin Sol","x":243.5,"y":235.5,"radius":0,"bSecret":false},{"id":"sunless_citadel_crystal_spire","name":"Aguja de cristal de la Ciudadela sin Sol","x":236.5,"y":261.5,"radius":0,"bSecret":false},{"id":"temple_of_vaelthar","name":"Templo de Vael’Thar","x":406.5,"y":79.5,"radius":0,"bSecret":false},{"id":"ruins_of_vaelthar_fallen_colossus","name":"Coloso caído de las Ruinas de Vael’Thar","x":378.5,"y":101.5,"radius":0,"bSecret":false},{"id":"the_underfalls","name":"Las cascadas subterráneas","x":53.5,"y":191.5,"radius":0,"bSecret":false},{"id":"mine_lift","name":"Ascensor de la mina","x":223.5,"y":55.5,"radius":0,"bSecret":false},{"id":"glowcap_garden","name":"Jardín de hongos luminosos","x":299.5,"y":439.5,"radius":0,"bSecret":false},{"id":"bridgehead","name":"Cabeza de puente","x":254.5,"y":162.5,"radius":0,"bSecret":false},{"id":"crystal_caverns_crystal_outcrop","name":"Afloramiento de cristal de las Cavernas de Cristal","x":132.5,"y":387.5,"radius":0,"bSecret":false},{"id":"deep_mines_abandoned_cart","name":"Carro abandonado de las Minas Profundas","x":181.5,"y":85.5,"radius":0,"bSecret":false},{"id":"sunless_citadel_crystal_spire_east","name":"Aguja de cristal de la Ciudadela sin Sol (este)","x":264.5,"y":237.5,"radius":0,"bSecret":false},{"id":"ruins_of_vaelthar_fallen_colossus_south_","name":"Coloso caído de las Ruinas de Vael’Thar (sureste)","x":438.5,"y":107.5,"radius":0,"bSecret":false},{"id":"sunless_citadel_bridge","name":"Puente de la Ciudadela sin Sol","x":255.5,"y":206.5,"radius":0,"bSecret":false},{"id":"sunless_citadel_bridge_north_west","name":"Puente de la Ciudadela sin Sol (noroeste)","x":206.5,"y":256.5,"radius":0,"bSecret":false},{"id":"ruins_of_vaelthar_statue","name":"Estatua de las Ruinas de Vael’Thar","x":382.5,"y":59.5,"radius":0,"bSecret":false}],"city":[[418,234],[462,278]]}];
+// Jefe principal de cada mapa: el de la historia, en el punto de interés donde se le enfrenta (DiscoveryTuning)
+const BOSSES={"Northwyn":[{"id":"boss_troll_gorge_rim","name":"Trol de los Riscos","lvl":18,"where":"Borde de la Garganta del Trol","x":436.5,"y":85.5,"bBoss":true}],"Shadowfen":[{"id":"boss_hidden_grove","name":"Ent Corrompido","lvl":29,"where":"Arboleda oculta","x":59.5,"y":65.5,"bBoss":true},{"id":"boss_hidden_grove_east","name":"Ent Corrompido","lvl":29,"where":"Arboleda oculta (este)","x":447.5,"y":65.5,"bBoss":true},{"id":"boss_hidden_grove_west","name":"Ent Corrompido","lvl":29,"where":"Arboleda oculta (oeste)","x":63.5,"y":453.5,"bBoss":true},{"id":"boss_hidden_grove_south","name":"Ent Corrompido","lvl":29,"where":"Arboleda oculta (sur)","x":447.5,"y":453.5,"bBoss":true}],"Zharak":[{"id":"boss_great_temple","name":"Caballero de la Muerte","lvl":44,"where":"Gran templo","x":162.5,"y":392.5,"bBoss":true}],"Veyron":[{"id":"boss_citadel_courtyard","name":"Ysolde, la Soberana del Invierno","lvl":59,"where":"Patio de la ciudadela","x":263.5,"y":71.5,"bBoss":true}],"Vaelstorm":[{"id":"boss_the_sunken_flagship","name":"Almirante Korveth, el Ahogado","lvl":69,"where":"El buque insignia hundido","x":472.5,"y":455.5,"bBoss":true}],"Vulkareth":[{"id":"boss_pyre_caldera_lavafall","name":"Vulkrag, el Rey Fundido","lvl":79,"where":"Cascada de lava de la Caldera Ardiente","x":292.5,"y":254.5,"bBoss":true}],"Morvayne":[{"id":"boss_castle_courtyard","name":"Lord Morvane, el Imperecedero","lvl":89,"where":"Patio del castillo","x":115.5,"y":61.5,"bBoss":true}],"Nythoria":[{"id":"boss_the_sunless_citadel","name":"Xal'Vorath, el Arconte Vacío","lvl":100,"where":"Centro del mapa (cruce de caminos)","x":256,"y":256,"bBoss":true}]};
+// Eventos (Config/EventTuning.json): zona, horario o condiciones de inicio, nivel y duración
+const EVENTS={"Eldoria":[{"id":"ev_GoblinRaiders","name":"Asaltantes goblin","desc":"Los asaltantes goblin invaden el camino. ¡Échalos antes de que lleguen a la aldea!","cat":"Oleadas","k":"Waves","lvl":null,"when":"Cuando pasa un jugador cerca, 25 % de probabilidad","chain":"","x":223,"y":248,"r":12,"mins":7,"bEvent":true},{"id":"ev_GoblinRaiders_1","name":"Asaltantes goblin","desc":"Los asaltantes goblin invaden el camino. ¡Échalos antes de que lleguen a la aldea!","cat":"Oleadas","k":"Waves","lvl":null,"when":"Cuando pasa un jugador cerca, 25 % de probabilidad","chain":"","x":256,"y":281,"r":12,"mins":7,"bEvent":true},{"id":"ev_PackAlpha","name":"El Alfa Aullador","desc":"De noche, el Alfa de la Manada Aullante caza cerca de los campos del sur. ¡Derríbalo!","cat":"Minijefe","k":"Miniboss","lvl":null,"when":"Cuando pasa un jugador cerca, de 19:00 a 06:00 del juego","chain":"","x":223,"y":278,"r":12,"mins":8,"bEvent":true},{"id":"ev_WardstoneDefense","name":"Defiende la Piedra Guardiana","desc":"Una partida de guerra goblin marcha sobre la Piedra Guardiana de la aldea, al este de Eldoria. ¡Resiste hasta que se rompa!","cat":"Defensa","k":"Defense","lvl":5,"when":"Cada 3 h (hora del servidor)","chain":"La Incursión Goblin","x":290,"y":249,"r":14,"mins":0,"bEvent":true},{"id":"ev_EscortReinforcements","name":"Escolta a los refuerzos","desc":"Un peregrino lleva noticias a la guardia del este. ¡Escóltalo entre las emboscadas goblin!","cat":"Escolta","k":"Escort","lvl":5,"when":"Siguiente paso de la cadena «La Incursión Goblin»","chain":"La Incursión Goblin","x":290,"y":249,"r":18,"mins":0,"bEvent":true},{"id":"ev_RetakeWardstone","name":"Recupera la Piedra Guardiana","desc":"Los goblins tienen la piedra guardiana caída. ¡Límpiala y recupérala!","cat":"Captura","k":"Capture","lvl":5,"when":"Siguiente paso de la cadena «La Incursión Goblin»","chain":"La Incursión Goblin","x":290,"y":249,"r":14,"mins":10,"bEvent":true},{"id":"ev_IncursionWarchief","name":"Caudillo Grubnak","desc":"El comandante de la invasión dirige él mismo el último asalto. ¡Derrota al Caudillo Grubnak!","cat":"Invasión","k":"Invasion","lvl":6,"when":"Siguiente paso de la cadena «La Incursión Goblin»","chain":"La Incursión Goblin","x":290,"y":249,"r":16,"mins":10,"bEvent":true},{"id":"ev_ClaimJumpers","name":"La veta rica","desc":"Ha salido una veta rica de mineral en las colinas del norte y vienen ladrones a reclamarla. ¡Mínala tú primero!","cat":"Recolección","k":"Gathering","lvl":null,"when":"Cuando 2+ jugadores minan cerca, 5 % de probabilidad","chain":"","x":256,"y":215,"r":12,"mins":6,"bEvent":true},{"id":"ev_MeadowBloom","name":"Floración de lluvia","desc":"La lluvia despertó un prado de menta en el noroeste. ¡Recógela antes de que se marchite!","cat":"Recolección","k":"Gathering","lvl":null,"when":"Cuando llueve, cuando pasa un jugador cerca","chain":"","x":225,"y":217,"r":12,"mins":5,"bEvent":true},{"id":"ev_VoidRifts","name":"Desgarros en el Velo","desc":"De noche se abren grietas del Vacío en lo profundo del Bosque de Pinos de Eldoria y salen engendros. ¡Ciérralas!","cat":"Portales","k":"Portals","lvl":9,"when":"De 20:00 a 05:00 del juego, cuando pasa un jugador cerca","chain":"","x":370,"y":155,"r":14,"mins":8,"bEvent":true},{"id":"ev_VoidRifts_1","name":"Desgarros en el Velo","desc":"De noche se abren grietas del Vacío en lo profundo del Bosque de Pinos de Eldoria y salen engendros. ¡Ciérralas!","cat":"Portales","k":"Portals","lvl":9,"when":"De 20:00 a 05:00 del juego, cuando pasa un jugador cerca","chain":"","x":122,"y":154,"r":14,"mins":8,"bEvent":true},{"id":"ev_PilgrimsInPeril","name":"Peregrinos en peligro","desc":"Los lobos rodean a dos peregrinos que descansan al borde del Bosque de Pinos. ¡Mantenlos con vida!","cat":"Protección","k":"Protect","lvl":8,"when":"Cuando pasa un jugador cerca, 30 % de probabilidad","chain":"","x":231,"y":161,"r":12,"mins":0,"bEvent":true}],"Northwyn":[{"id":"ev_BloodRing","name":"El Anillo de Sangre","desc":"Los duelistas se reúnen en el viejo anillo de los Campos de Wyn, al sur de las murallas. Dentro, todos pueden luchar contra todos sin modo PK y sin perder reputación. ¡Gana y llévate la bolsa!","cat":"PvP","k":"PvP","lvl":12,"when":"Solo en reinos PvP, con 2+ jugadores cerca, 50 % de probabilidad","chain":"","x":256,"y":338,"r":12,"mins":7,"bEvent":true},{"id":"ev_TrollKing","name":"Mossjaw, el Rey Trol","desc":"Dos veces al día tiembla la tierra en la cabecera de la Garganta del Trol, al noreste de Northwyn: Mossjaw, el Rey Trol, despierta en su guarida. ¡Reúne al reino y derríbalo!","cat":"Jefe de mundo","k":"WorldBoss","lvl":18,"when":"Todos los días a las 19:00 y 22:00 (hora del servidor)","chain":"","x":467,"y":33,"r":16,"mins":20,"bEvent":true},{"id":"ev_BoarStampede","name":"Estampida de jabalíes","desc":"Algo ha asustado a los jabalíes de los Campos de Wyn y la manada carga contra la granja. ¡Desvíalos antes de que arrasen la cosecha!","cat":"Oleadas","k":"Waves","lvl":12,"when":"Cuando pasa un jugador cerca, 25 % de probabilidad","chain":"","x":268,"y":394,"r":12,"mins":6,"bEvent":true},{"id":"ev_MillPondRun","name":"La pesca del estanque del molino","desc":"Al amanecer los peces llenan los bajíos del estanque del molino. El molinero paga bien una cesta llena: ¡pesca mientras pican!","cat":"Recolección","k":"Gathering","lvl":12,"when":"De 05:00 a 10:00 del juego, cuando pasa un jugador cerca","chain":"","x":216,"y":376,"r":10,"mins":7,"bEvent":true},{"id":"ev_KingsroadCaravan","name":"La caravana del Camino Real","desc":"Un mercader va solo por el Camino Real hacia Northwyn y los bandidos lo han visto. Acompáñalo sano y salvo hasta el pueblo.","cat":"Escolta","k":"Escort","lvl":13,"when":"Cuando pasa un jugador cerca, 30 % de probabilidad","chain":"Bandidos del Camino Real","x":410,"y":321,"r":20,"mins":6,"bEvent":true},{"id":"ev_BanditCamp","name":"Asalta el campamento bandido","desc":"La emboscada reveló dónde se esconden los bandidos. Asalta su campamento en el Camino Real y derriba a su capitán.","cat":"Minijefe","k":"Miniboss","lvl":14,"when":"Siguiente paso de la cadena «Bandidos del Camino Real»","chain":"Bandidos del Camino Real","x":432,"y":322,"r":10,"mins":8,"bEvent":true},{"id":"ev_KoboldBreakout","name":"Los kobolds de Copperdeep","desc":"Los kobolds han cavado hasta el patio de la mina de Copperdeep, guiados por su capataz. ¡Devuélvelos a la oscuridad!","cat":"Invasión","k":"Invasion","lvl":14,"when":"Cuando 3+ jugadores minan cerca, 12 % de probabilidad","chain":"","x":112,"y":346,"r":10,"mins":8,"bEvent":true},{"id":"ev_HarpyMatriarch","name":"La Matriarca Arpía","desc":"La bandada de arpías chilla sobre la meseta: su matriarca ha bajado de los riscos. Diezma la bandada y aparecerá.","cat":"Minijefe","k":"Miniboss","lvl":15,"when":"Cuando pasa un jugador cerca, 25 % de probabilidad","chain":"","x":396,"y":160,"r":8,"mins":8,"bEvent":true},{"id":"ev_TimberForTheWalls","name":"Madera para las murallas","desc":"Los constructores de Northwyn necesitan madera para las murallas. Tala árboles en el claro de Highpine y vigila a los lobos que atrae el ruido.","cat":"Recolección","k":"Gathering","lvl":16,"when":"Cuando pasa un jugador cerca, 20 % de probabilidad","chain":"","x":128,"y":170,"r":14,"mins":8,"bEvent":true},{"id":"ev_ElderTroll","name":"El Anciano de la Garganta","desc":"Dos veces por noche el Trol Anciano de los Riscos baja a la boca de la Garganta del Trol a lanzar rocas. ¡Reúne un grupo y derriba al viejo gigante!","cat":"Minijefe","k":"Miniboss","lvl":18,"when":"Todos los días a las 20:30 y 23:30 (hora del servidor)","chain":"","x":450,"y":90,"r":12,"mins":10,"bEvent":true}],"Shadowfen":[{"id":"ev_RottingHeart","name":"El Corazón Podrido","desc":"Cada noche de fin de semana despierta el Corazón Podrido en lo profundo de Shadowfen. ¡Reúne al reino y derríbalo!","cat":"Minijefe","k":"Miniboss","lvl":26,"when":"Sábados y domingos a las 21:00 (hora del servidor)","chain":"","x":255,"y":386,"r":14,"mins":15,"bEvent":true}],"Zharak":[{"id":"ev_SandSwarm","name":"El Enjambre de Arena","desc":"Un enjambre de escorpiones brota de las dunas al sur del oasis, y algo enorme lo sigue.","cat":"Invasión","k":"Invasion","lvl":34,"when":"Con 2+ jugadores en el mapa, cuando pasa un jugador cerca, cada 45 min como máximo","chain":"","x":260,"y":323,"r":14,"mins":12,"bEvent":true}],"Veyron":[{"id":"ev_TheWhiteout","name":"La Ventisca Blanca","desc":"Dos veces al día una ventisca engulle Veyron. Las bestias de la tormenta caen sobre el puente de Kaldhaven, los sellos del Lago Mirrorfrost se agrietan y algo enorme se mueve bajo el hielo. ¡Defiende el puente, toma los sellos y enfréntate a Hrimvald, el Wyrm de Escarcha!","cat":"Jefe de mundo","k":"WorldBoss","lvl":59,"when":"Todos los días a las 18:00 y 21:30 (hora del servidor)","chain":"El Wyrm de Escarcha","x":225,"y":290,"r":75,"mins":30,"bEvent":true},{"id":"ev_MillhavenSupplyRun","name":"Convoy de suministros","desc":"El trineo de suministros de Millhaven sale hacia Kaldhaven y los yetis han olido el grano. Acompáñalo por el camino de la granja.","cat":"Escolta","k":"Escort","lvl":47,"when":"Cuando pasa un jugador cerca, 30 % de probabilidad","chain":"El Camino Helado","x":312,"y":362,"r":30,"mins":7,"bEvent":true},{"id":"ev_DrownedShrine","name":"El Santuario Ahogado","desc":"Una luz fría sube del santuario del islote del Lago Mirrorfrost: la Oráculo Ahogada despierta y los fuegos fatuos acuden a ella. Silénciala antes de que el lago responda.","cat":"Minijefe","k":"Miniboss","lvl":50,"when":"Con 2+ jugadores cerca, 25 % de probabilidad","chain":"","x":243,"y":243,"r":16,"mins":10,"bEvent":true},{"id":"ev_CrystalBloom","name":"Floración de cristal","desc":"El frío ha hecho crecer nuevas vetas de mineral en la Hondonada de Cristal. ¡Mínalas antes de que el hielo se las trague!","cat":"Recolección","k":"Gathering","lvl":54,"when":"Cuando pasa un jugador cerca, 25 % de probabilidad","chain":"","x":118,"y":218,"r":12,"mins":7,"bEvent":true}],"Vaelstorm":[{"id":"ev_TheGreatTempest","name":"La Gran Tempestad","desc":"Dos veces al día estalla la Gran Tempestad sobre Vaelstorm. Los corsarios llegan con la tormenta a los Bajíos de las Sirenas, las piedras de marea se encienden y algo enorme sube del fondo. ¡Resiste en los bajíos, enciende las piedras y enfréntate a Thalgor, el Leviatán de la Tormenta!","cat":"Jefe de mundo","k":"WorldBoss","lvl":69,"when":"Todos los días a las 18:30 y 22:00 (hora del servidor)","chain":"El Leviatán de la Tormenta","x":352,"y":390,"r":18,"mins":30,"bEvent":true},{"id":"ev_WreckersLantern","name":"La linterna de los naufragadores","desc":"Una linterna falsa arde otra vez sobre la Cala de los Naufragadores: atraen barcos a las rocas y su viejo capitán recorre la playa con ellos.","cat":"Minijefe","k":"Miniboss","lvl":64,"when":"Con 2+ jugadores cerca, 25 % de probabilidad","chain":"","x":97,"y":456,"r":16,"mins":10,"bEvent":true},{"id":"ev_StormTide","name":"Marea de tormenta","desc":"La marea de tormenta ha dejado hierbas raras en la Playa de Saltspray. ¡Recógelas antes de que la próxima ola se las lleve!","cat":"Recolección","k":"Gathering","lvl":62,"when":"Cuando pasa un jugador cerca, 25 % de probabilidad","chain":"","x":103,"y":390,"r":12,"mins":7,"bEvent":true}],"Vulkareth":[{"id":"ev_TheEruption","name":"La Erupción","desc":"Dos veces al día entra en erupción el gran volcán de Vulkareth. Los cultistas de la ceniza invaden la caldera para despertar a su dios, los sellos de fuego se agrietan y Pyrathos, el Draco de Ceniza, sale de la lava. ¡Rompe el culto, sella los sellos y derriba al draco!","cat":"Jefe de mundo","k":"WorldBoss","lvl":79,"when":"Todos los días a las 19:30 y 23:00 (hora del servidor)","chain":"El Draco de Ceniza","x":255,"y":256,"r":60,"mins":30,"bEvent":true},{"id":"ev_ForgeUnbound","name":"La Forja Desatada","desc":"La Forja de Azufre ruge sola: un Guardián Forjado en Llamas ha roto sus cadenas y los espíritus de la forja salen del fuego.","cat":"Minijefe","k":"Miniboss","lvl":76,"when":"Con 2+ jugadores cerca, 25 % de probabilidad","chain":"","x":119,"y":144,"r":16,"mins":10,"bEvent":true},{"id":"ev_ObsidianBloom","name":"Floración de obsidiana","desc":"La lava fresca se ha enfriado en vetas de mineral rico entre las Ruinas de Obsidiana. ¡Mínalas antes de que se las coman los escarabajos de escoria!","cat":"Recolección","k":"Gathering","lvl":74,"when":"Cuando pasa un jugador cerca, 25 % de probabilidad","chain":"","x":404,"y":81,"r":12,"mins":7,"bEvent":true}],"Morvayne":[{"id":"ev_NightOfBells","name":"La Noche de las Campanas","desc":"Dos veces por noche todas las campanas de Morvayne tocan solas. Los muertos se levantan en el Campo de Huesos, los faroles de tumba se apagan y Vharoth, el Wyrm de las Tumbas, sale de la tierra. ¡Resiste, vuelve a encender los faroles y da descanso al wyrm!","cat":"Jefe de mundo","k":"WorldBoss","lvl":89,"when":"Todos los días a las 20:00 y 23:30 (hora del servidor)","chain":"El Wyrm de las Tumbas","x":137,"y":136,"r":60,"mins":30,"bEvent":true},{"id":"ev_WitchsCovenant","name":"El Aquelarre de la Bruja","desc":"Arde fuego verde en el Blightmire: una Bruja de las Tumbas llama al pantano a su lado.","cat":"Minijefe","k":"Miniboss","lvl":84,"when":"Con 2+ jugadores cerca, 25 % de probabilidad","chain":"","x":420,"y":211,"r":16,"mins":10,"bEvent":true},{"id":"ev_MourningHarvest","name":"La cosecha del luto","desc":"Las setas fantasma y los lirios lunares solo florecen la noche de un funeral en el Bosque de Hollowroot. ¡Recógelos antes que los necrófagos!","cat":"Recolección","k":"Gathering","lvl":82,"when":"Cuando pasa un jugador cerca, 25 % de probabilidad","chain":"","x":368,"y":441,"r":12,"mins":7,"bEvent":true}],"Nythoria":[{"id":"ev_TheAbyssWakes","name":"El Abismo Despierta","desc":"Dos veces al día tiemblan las Minas Profundas. Los espectros de los viejos mineros marchan otra vez, los pilones de protección fallan uno a uno y Gorgath, la Fauce Profunda, revienta la roca. ¡Resiste en la mina, repara los pilones y devuelve a la Fauce al abismo!","cat":"Jefe de mundo","k":"WorldBoss","lvl":100,"when":"Todos los días a las 21:00 y 00:30 (hora del servidor)","chain":"La Fauce Profunda","x":224,"y":78,"r":60,"mins":30,"bEvent":true},{"id":"ev_SentinelsWake","name":"El despertar de los centinelas","desc":"Los centinelas arcanos de Vael'Thar despiertan a la vez: su viejo guardián vuelve a recorrer las ruinas.","cat":"Minijefe","k":"Miniboss","lvl":96,"when":"Con 2+ jugadores cerca, 25 % de probabilidad","chain":"","x":404,"y":106,"r":16,"mins":10,"bEvent":true},{"id":"ev_CrystalSurge","name":"Oleada de cristal","desc":"Las Cavernas de Cristal cantan: nuevas vetas de mineral brillan en las paredes. ¡Mínalas antes de que se apaguen!","cat":"Recolección","k":"Gathering","lvl":92,"when":"Cuando pasa un jugador cerca, 25 % de probabilidad","chain":"","x":115,"y":404,"r":12,"mins":7,"bEvent":true}]},EVC={WorldBoss:'#e46a74',Miniboss:'#f0a35a',Gathering:'#8fd16a',PvP:'#ff5a5a'},evc=p=>EVC[p.k]||'#7fb2e5';
+const events=()=>{if(!$('evon').checked)return[];const q=norm($('search').value.trim());return(EVENTS[cur]||[]).filter(e=>norm(e.name).includes(q))};
+function drawAreas(){const g=$('evareas');g.replaceChildren();for(const e of events()){if(!e.r)continue;const on=selected===e||hover===e;
+  const c=Array.from({length:48},(_,i)=>{const a=i/48*Math.PI*2;return pos({x:e.x+Math.cos(a)*e.r,y:e.y+Math.sin(a)*e.r})});
+  el('polygon',{points:pts(c),fill:evc(e),'fill-opacity':on?.16:.05,stroke:evc(e),'stroke-opacity':on?.9:.35,'stroke-width':on?2:1.2,'stroke-dasharray':'5 4'},g)}}const bosses=()=>$('boss').checked?(BOSSES[cur]||[]):[];
+const IMG=Object.fromEntries(["Eldoria","Northwyn","Shadowfen","Zharak","Veyron","Vaelstorm","Vulkareth","Morvayne","Nythoria"].map(n=>[n,"terrain/"+n+".jpg"]));
+const FULL=[0,0,1834,984];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function localStore(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}}
+function save(){try{localStorage.setItem('northwynAtlas',JSON.stringify(done))}catch{}}
+let box=[...FULL],selected=null,hover=null,done={},cur=localStore('northwynAtlasMap')||'Northwyn',popNext=true,shown=new Set(),anim=0;
+try{done=JSON.parse(localStorage.getItem('northwynAtlas')||'{}')}catch{}
+if(!maps.some(m=>m.map===cur))cur='Northwyn';
+const map=()=>maps.find(m=>m.map===cur);
+const key=p=>cur+':'+p.id;
+// Proyección isométrica 2:1 del juego: diamante de 1714×864 con 60 de margen
+const pos=p=>[917+(p.x-p.y)*857/512,60+(p.x+p.y)*432/512];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function el(tag,a,parent,before){const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);before?parent.insertBefore(n,before):parent.append(n);return n}
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+function star(r){return pts(Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*.45:r;return[Math.cos(a)*k,Math.sin(a)*k]}))}
+const dm=r=>pts([[0,-r],[r,0],[0,r],[-r,0]]);
+const svg=$('svg');
+function scale(){return Math.max(box[2]/(svg.clientWidth||1539),box[3]/(svg.clientHeight||960))}
+const pinEl=new Map();
+
+function tabs(){const t=$('tabs');t.replaceChildren();for(const m of maps){const b=document.createElement('button');b.textContent=m.map;b.setAttribute('aria-pressed',m.map===cur);b.onclick=()=>switchMap(m.map);t.append(b)}const on=t.querySelector('[aria-pressed=true]');on&&on.scrollIntoView({block:'nearest',inline:'nearest'})}
+function switchMap(n){if(n===cur)return;cur=n;localStore('northwynAtlasMap',cur);selected=null;hover=null;stopFly();box=[...FULL];svg.setAttribute('viewBox',box.join(' '));tabs();drawBase(true);popNext=true;refresh();info();banner();ambient()}
+
+function drawBase(fade){
+  const g=$('base');g.replaceChildren();
+  const c=[[0,0],[512,0],[512,512],[0,512]].map(([x,y])=>pos({x,y}));
+  el('polygon',{points:pts(c.map(([x,y])=>[x,y+22])),fill:'#05060c',opacity:.7},g);
+  el('polygon',{points:pts(c),fill:'url(#landg)',stroke:'#e4ab52','stroke-opacity':.55,'stroke-width':2},g);
+  if(IMG[cur]){el('image',{href:IMG[cur],x:0,y:0,width:512,height:512,preserveAspectRatio:'none',transform:'matrix(1.673828 0.84375 -1.673828 0.84375 917 60)',class:fade?'fade':''},g);el('polygon',{points:pts(c),fill:'none',stroke:'#e4ab52','stroke-opacity':.55,'stroke-width':2},g)}
+  else for(let i=64;i<512;i+=64){const a=pos({x:i,y:0}),b=pos({x:i,y:512}),d=pos({x:0,y:i}),e=pos({x:512,y:i});el('path',{d:`M${a}L${b}M${d}L${e}`,stroke:'#e4ab52','stroke-opacity':.09,'stroke-width':1},g)}
+  const[[x0,y0],[x1,y1]]=map().city,cc=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(([x,y])=>pos({x,y}));
+  const city=el('g',{},g);
+  el('polygon',{points:pts(cc),fill:'#efe4cc','fill-opacity':IMG[cur]?0:.12,stroke:'#efe4cc','stroke-opacity':IMG[cur]?.6:1,'stroke-width':2,'stroke-dasharray':'6 4',class:'march'},city);
+  const[cx,cy]=pos({x:(x0+x1)/2,y:(y0+y1)/2});
+  if(!IMG[cur]){
+    el('path',{d:`M${cx-10} ${cy+6}v-14h5v5h10v-5h5v14zM${cx-2} ${cy+6}v-6h4v6`,fill:'#efe4cc',stroke:'#09060b','stroke-width':1.2},city);
+    const t=el('text',{x:cx,y:Math.max(...cc.map(p=>p[1]))+20,'text-anchor':'middle',class:'lbl','font-size':22,style:'font-family:"Jersey 25",sans-serif;fill:#efe4cc;stroke:#09060b;stroke-width:4px;paint-order:stroke'},city);t.textContent='Ciudad';
+    // rosa de los vientos
+    const r=el('g',{transform:'translate(150 150)',opacity:.75},g);
+    el('circle',{r:46,fill:'none',stroke:'#e4ab52','stroke-opacity':.35},r);
+    el('polygon',{points:'0,-58 7,-7 58,0 7,7 0,58 -7,7 -58,0 -7,-7',fill:'#e4ab52','fill-opacity':.25,stroke:'#e4ab52','stroke-opacity':.6},r);
+    el('polygon',{points:'0,-58 7,-7 -7,-7',fill:'#f1be59'},r);
+    el('text',{y:-66,'text-anchor':'middle','font-size':24,fill:'#f1be59',style:'font-family:"Jersey 25",sans-serif'},r).textContent='N';
+  }
+  el('title',{},city).textContent=`Zona segura · X ${x0}–${x1}, Y ${y0}–${y1}`;
+}
+
+function visible(){const q=norm($('search').value.trim());return map().pois.filter(p=>(p.bSecret?$('secret').checked:$('poi').checked)&&(!$('hide').checked||!done[key(p)])&&norm(p.name).includes(q))}
+const toggle=p=>selected===p?unpick():pick(p,false);
+
+// Marcadores: se construyen una vez por región o filtro; zoom y selección solo los actualizan
+function buildPins(){
+  const g=$('pins');g.replaceChildren();pinEl.clear();
+  const vis=[...events(),...visible().sort((a,b)=>Number(a.bSecret)-Number(b.bSecret)),...bosses()];let i=0;
+  for(const p of vis){
+    const[x,y]=pos(p),pin=el('g',{class:'pin'+(done[key(p)]?' done':'')+(popNext?' pop':''),transform:`translate(${x} ${y})`,tabindex:0,role:'button','aria-label':p.bEvent?'Evento: '+p.name:p.bBoss?'Jefe: '+p.name:p.bSecret?'Secreto':p.name},g);
+    pin.style.setProperty('--d',(i++*30)+'ms');pin.addEventListener('animationend',e=>{if(e.animationName==='pop')pin.classList.remove('pop')});
+    const body=el('g',{class:'body'},el('g',{class:'sc'},pin));
+    el('circle',{r:15,fill:'transparent'},body);
+    if(p.bEvent){
+      el('polygon',{points:pts([[-9,-12],[9,-12],[12,-3],[0,12],[-12,-3]]),fill:'#0d111e',stroke:evc(p),'stroke-width':2.4},body);
+      el('path',{d:'M-3-7v12M-3-7h7l-2 3l2 3h-7',fill:'none',stroke:evc(p),'stroke-width':2,'stroke-linejoin':'round'},body);
+    }else if(p.bBoss){
+      el('circle',{r:22,fill:'url(#bglow)',class:'halo'},body);
+      el('polygon',{points:pts([[0,-15],[15,0],[0,15],[-15,0]]),fill:'#901f30',stroke:'#09060b','stroke-width':2},body);
+      el('polygon',{points:pts([[0,-11],[11,0],[0,11],[-11,0]]),fill:'none',stroke:'#e46a74','stroke-width':1.2},body);
+      el('path',{d:'M-5-6h10v2h2v5h-2v2h-1v3h-2v-2h-1v2h-2v-2h-1v2h-2v-3h-1v-2h-2v-5h2z',fill:'#efe4cc'},body);
+      el('path',{d:'M-4-2h3v3h-3zM1-2h3v3h-3z',fill:'#09060b'},body);
+    }else if(p.bSecret){
+      el('circle',{r:20,fill:'url(#glow)',class:'halo'},body);
+      el('polygon',{points:star(13),fill:'#f1be59',stroke:'#09060b','stroke-width':2},body);
+      const gl=el('path',{d:'M0-6L1.4-1.4L6 0L1.4 1.4L0 6L-1.4 1.4L-6 0L-1.4-1.4Z',fill:'#fff6da',class:'glint'},el('g',{transform:'translate(7 -8)'},body));
+      gl.style.setProperty('--g',(Math.random()*3.2).toFixed(2)+'s');
+    }else{
+      el('polygon',{points:dm(8.5),fill:'#efe4cc',stroke:'#09060b','stroke-width':2},body);
+      el('polygon',{points:dm(4),fill:'#e4ab52',stroke:'#a16d3f','stroke-width':1},body);
+    }
+    el('title',{},pin).textContent=p.bEvent?'Evento: '+p.name:p.bBoss?'Jefe: '+p.name:p.bSecret?'Secreto':p.name;
+    pin.onclick=()=>toggle(p);
+    pin.onpointerenter=()=>{hover=p;drawLabels()};pin.onpointerleave=()=>{if(hover===p){hover=null;drawLabels()}};
+    pin.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(p)}};
+    pinEl.set(p,pin);
+  }
+  popNext=false;markSel();scalePins();drawLabels();
+}
+function scalePins(){const s=scale();for(const pin of pinEl.values())pin.firstChild.setAttribute('transform',`scale(${s})`)}
+function markSel(){
+  for(const r of $('pins').querySelectorAll('.ring'))r.remove();
+  for(const pin of pinEl.values())pin.classList.remove('sel');
+  const pin=selected&&pinEl.get(selected);if(!pin)return;
+  pin.classList.add('sel');pin.classList.remove('pop');pin.parentNode.append(pin);
+  const sc=pin.firstChild,R=selected.bEvent?17:selected.bBoss?20:selected.bSecret?18:13,ring=el('g',{class:'ring'},sc,sc.firstChild);
+  el('circle',{r:R+16,fill:'url(#glow)',class:'halo'},ring);
+  el('circle',{r:R,fill:'none',stroke:'#f1be59','stroke-width':2,class:'pulse'},ring);
+  el('circle',{r:R,fill:'none',stroke:'#fff6da','stroke-width':1.5},ring);
+}
+// Destello al completar (como el de subir de nivel)
+function burst(p){
+  const pin=pinEl.get(p);if(!pin||RM)return;const b=el('g',{class:'burst'},pin.firstChild);
+  el('circle',{r:12,fill:'none',stroke:'#f1be59','stroke-width':3,class:'bring'},b);
+  el('circle',{r:12,fill:'url(#glow)',class:'bring'},b);
+  for(let k=0;k<10;k++){const a=k/10*Math.PI*2,d=26+Math.random()*14,s=el('rect',{x:-2,y:-2,width:4,height:4,fill:k%2?'#fff6da':'#f1be59',class:'spark'},b);s.style.setProperty('--dx',(Math.cos(a)*d).toFixed(1)+'px');s.style.setProperty('--dy',(Math.sin(a)*d).toFixed(1)+'px')}
+  setTimeout(()=>b.remove(),950);
+}
+// Cartel: solo para el punto seleccionado y el que está bajo el ratón
+function drawLabels(){
+  const L=$('labels'),s=scale(),now=new Set();L.replaceChildren();drawAreas();
+  for(const p of new Set([selected,hover])){
+    if(!p||!pinEl.has(p))continue;
+    const[x,y]=pos(p),fs=19*s,o=(p.bBoss?19:p.bSecret?19:13)*s,k=key(p);now.add(k);
+    const g=el('g',{class:'tag'+(shown.has(k)?'':' in')},L);
+    const r=el('rect',{fill:'#0d111ef2',stroke:p.bEvent?evc(p):p.bBoss?'#e46a74':p.bSecret?'#f1be59':'#a16d3f','stroke-width':1.5*s},g);
+    const t=el('text',{x,y:y-o-fs*.75,'text-anchor':'middle','font-size':fs,class:'lbl'+(p.bSecret?' sec':'')},g);
+    t.textContent=p.bEvent?'⚑ '+p.name:p.bBoss?'☠ '+p.name:p.bSecret?'★ Secreto':p.name;
+    const w=t.getComputedTextLength(),px=8*s,h=fs*1.55,top=y-o-fs*1.83;
+    Object.entries({x:x-w/2-px,y:top,width:w+2*px,height:h}).forEach(([a,v])=>r.setAttribute(a,v));
+    el('path',{d:`M${x-5*s} ${top+h}L${x} ${y-o+1*s}L${x+5*s} ${top+h}`,fill:'#0d111ef2'},g);
+  }
+  shown=now;
+}
+
+function drawList(){
+  const vis=visible(),l=$('list');l.replaceChildren();
+  const all=map().pois,n=all.filter(p=>done[key(p)]).length;
+  $('pdone').textContent=n;$('ptot').textContent=`/ ${all.length} completados en ${cur}`;$('pbar').style.width=(all.length?n/all.length*100:0)+'%';
+  if(!vis.length&&!bosses().length&&!events().length){const e=document.createElement('div');e.className='empty';e.textContent='Nada coincide con los filtros.';l.append(e);return}
+  const evs=events().filter((e,i,a)=>a.findIndex(x=>x.name===e.name)===i).sort((a,b)=>(b.k==='WorldBoss')-(a.k==='WorldBoss')||(a.lvl||0)-(b.lvl||0)||a.name.localeCompare(b.name,'es'));
+  if(evs.length){const h=document.createElement('h3');h.textContent=`Eventos · ${evs.length}`;l.append(h);
+    for(const p of evs){const b=document.createElement('button');b.className='ev'+(p===selected?' on':'');b.setAttribute('aria-pressed',p===selected);const i=document.createElement('span');i.className='ic';i.style.color=evc(p);i.textContent='⚑';const t=document.createElement('span');t.innerHTML=`${p.name} <small>${p.cat}${p.lvl?' · Nv '+p.lvl:''} · ${p.when}</small>`;b.append(i,t);b.onclick=()=>listToggle(p);b.onpointerenter=()=>{hover=p;drawLabels()};b.onpointerleave=()=>{if(hover===p){hover=null;drawLabels()}};l.append(b)}}
+  const bs=bosses();if(bs.length){const h=document.createElement('h3');h.textContent=bs.length>1?`Jefe · ${bs.length} lugares`:'Jefe';l.append(h);
+    for(const p of bs){const b=document.createElement('button');b.className='boss'+(p===selected?' on':'');b.setAttribute('aria-pressed',p===selected);const i=document.createElement('span');i.className='ic';i.textContent='☠';const t=document.createElement('span');t.innerHTML=`${p.name} <small>Nv ${p.lvl} · ${p.where}</small>`;b.append(i,t);b.onclick=()=>listToggle(p);b.onpointerenter=()=>{hover=p;drawLabels()};b.onpointerleave=()=>{if(hover===p){hover=null;drawLabels()}};l.append(b)}}
+  for(const[title,grp]of[['Secretos',vis.filter(p=>p.bSecret)],['Puntos de interés',vis.filter(p=>!p.bSecret)]]){
+    if(!grp.length)continue;const h=document.createElement('h3');h.textContent=`${title} · ${grp.length}`;l.append(h);
+    for(const p of grp.sort((a,b)=>a.name.localeCompare(b.name,'es'))){
+      const b=document.createElement('button'),d=done[key(p)];b.className=(p.bSecret?'s':'')+(d?' done':'')+(p===selected?' on':'');
+      b.setAttribute('aria-pressed',p===selected);
+      const i=document.createElement('span');i.className='ic';i.textContent=d?'✓':p.bSecret?'★':'◆';
+      const t=document.createElement('span');t.textContent=p.name;b.append(i,t);
+      b.onclick=()=>listToggle(p);
+      b.onpointerenter=()=>{hover=p;drawLabels()};b.onpointerleave=()=>{if(hover===p){hover=null;drawLabels()}};
+      l.append(b);
+    }
+  }
+}
+function refresh(){buildPins();drawList()}
+function setView(){svg.setAttribute('viewBox',box.join(' '));scalePins();drawLabels()}
+function unpick(){if(!selected)return;selected=null;markSel();drawList();drawLabels();info()}
+function pick(p,fly){selected=p;markSel();drawList();drawLabels();info();
+  if(fly){const[x,y]=pos(p);flyTo([x-300,y-190,600,380])}
+  else{const b=$('list').querySelector('.on');b&&b.scrollIntoView({block:'nearest'})}}
+// Desde la lista: elegir acerca el mapa; deseleccionar vuelve a la vista completa
+function listToggle(p){if(selected===p){unpick();flyTo([...FULL])}else pick(p,true)}
+function toggleDone(p){
+  const d=!done[key(p)];done[key(p)]=d;save();
+  const pin=pinEl.get(p);pin&&pin.classList.toggle('done',d);if(d)burst(p);
+  drawList();info();if($('hide').checked&&d)setTimeout(()=>{buildPins()},RM?0:800);
+}
+function info(){
+  const i=$('info');i.replaceChildren();i.classList.remove('evinfo');const h=document.createElement('h2'),q=document.createElement('p');
+  i.classList.remove('anim');void i.offsetWidth;i.classList.add('anim');
+  if(!selected){h.textContent='Elige un punto';q.textContent='Toca un marcador o un nombre de la lista.';i.append(h,q);return}
+  const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','Quitar selección');x.onclick=unpick;i.append(x);
+  const p=selected;if(p.bEvent){i.classList.add('evinfo');h.textContent=p.name;h.style.color=evc(p);const w=document.createElement('div');
+    w.innerHTML=`<div class="evtags"><span style="--c:${evc(p)}">${p.cat}</span>${p.lvl?`<span>Nivel ${p.lvl}</span>`:''}${p.mins?`<span>${p.mins} min</span>`:''}</div><dl class="evrows"><dt>Cuándo</dt><dd>${p.when}</dd>${p.chain?`<dt>Cadena</dt><dd>${p.chain}</dd>`:''}<dt>Zona</dt><dd>X ${p.x} · Y ${p.y}${p.r?` · radio ${p.r} casillas`:''}</dd></dl><p class="evdesc">${p.desc}</p>`;i.append(h,w);return}
+  if(p.bBoss){h.textContent=p.name;h.style.color='#ff8f99';q.textContent=`☠ Jefe · Nivel ${p.lvl} · ${p.where} · X ${p.x} · Y ${p.y}`;i.append(h,q);return}
+  const d=!!done[key(p)];h.textContent=p.name;if(p.bSecret)h.style.color='var(--goldhi)';
+  q.textContent=`${p.bSecret?'★ Secreto':'◆ Punto de interés'} · X ${p.x} · Y ${p.y}`;
+  const b=document.createElement('button');b.className='act'+(d?' undo':'');b.textContent=d?'Desmarcar':'Marcar completado';
+  b.onclick=()=>toggleDone(p);i.append(h,q,b);
+}
+function banner(){if(RM)return;const z=$('zone');z.querySelector('b').textContent=cur;z.classList.remove('show');void z.offsetWidth;z.classList.add('show')}
+
+// Cámara con transición suave
+function stopFly(){cancelAnimationFrame(anim);anim=0}
+function flyTo(t,ms=560){
+  stopFly();if(RM){box=[...t];setView();return}
+  const a=[...box],t0=performance.now(),ease=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2;
+  const step=now=>{const k=Math.min(1,(now-t0)/ms),e=ease(k);box=a.map((v,i)=>v+(t[i]-v)*e);setView();anim=k<1?requestAnimationFrame(step):0};
+  anim=requestAnimationFrame(step);
+}
+function zoomTarget(f,cx,cy){const[x,y,w,h]=box;cx??=x+w/2;cy??=y+h/2;const nw=Math.min(Math.max(w*f,160),3000);f=nw/w;return[cx-(cx-x)*f,cy-(cy-y)*f,w*f,h*f]}
+function zoom(f,cx,cy){stopFly();box=zoomTarget(f,cx,cy);setView()}
+function toSvg(e){const r=svg.getBoundingClientRect(),k=scale();return[box[0]+box[2]/2+(e.clientX-r.left-r.width/2)*k,box[1]+box[3]/2+(e.clientY-r.top-r.height/2)*k]}
+$('plus').onclick=()=>flyTo(zoomTarget(.7),260);$('minus').onclick=()=>flyTo(zoomTarget(1.4),260);$('reset').onclick=()=>flyTo(FULL);
+for(const id of['search','secret','poi','hide','boss','evon'])$(id).addEventListener('input',refresh);
+svg.addEventListener('wheel',e=>{e.preventDefault();const[cx,cy]=toSvg(e);zoom(e.deltaY>0?1.15:.87,cx,cy)},{passive:false});
+const ptrs=new Map();let drag=null,pinch=null,tap=null;
+svg.onpointerdown=e=>{if(e.target.closest('.pin'))return;stopFly();tap=ptrs.size?null:[e.clientX,e.clientY];ptrs.set(e.pointerId,[e.clientX,e.clientY]);svg.setPointerCapture(e.pointerId);
+  if(ptrs.size===1)drag=[e.clientX,e.clientY,box[0],box[1]];
+  if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag=null}};
+svg.onpointermove=e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom(pinch/d);pinch=d;return}
+  if(drag){const k=scale();box[0]=drag[2]-(e.clientX-drag[0])*k;box[1]=drag[3]-(e.clientY-drag[1])*k;svg.setAttribute('viewBox',box.join(' '))}};
+const end=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)drag=null};
+svg.onpointerup=e=>{if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<6)unpick();tap=null;end(e)};
+svg.onpointercancel=e=>{tap=null;end(e)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){unpick();return}if(e.target.tagName==='INPUT')return;if(e.key==='+'||e.key==='=')$('plus').click();if(e.key==='-')$('minus').click();if(e.key==='0')$('reset').click()});
+
+// Ambiente por región: brasas, nieve, arena, lluvia, luciérnagas (inspirado en los efectos del juego)
+const fx=$('fx'),ctx=fx.getContext('2d');
+const AMB={Vulkareth:{n:50,k:'ember',c:'255,140,58'},Veyron:{n:80,k:'snow',c:'240,246,255'},Zharak:{n:55,k:'sand',c:'220,170,107'},Vaelstorm:{n:70,k:'rain',c:'170,200,255'},
+  Shadowfen:{n:30,k:'fly',c:'200,255,122'},Morvayne:{n:34,k:'fly',c:'185,160,255'},Nythoria:{n:34,k:'fly',c:'159,200,255'},Northwyn:{n:28,k:'mote',c:'255,227,154'},Eldoria:{n:28,k:'mote',c:'255,227,154'}};
+let parts=[],W=0,H=0,fxOn=localStore('northwynAtlasFx')!=='0',fxRaf=0,last=0;
+$('fxon').checked=fxOn&&!RM;if(RM)$('fxon').disabled=true;
+function sizeFx(){const r=$('view').getBoundingClientRect(),D=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;fx.width=W*D;fx.height=H*D;ctx.setTransform(D,0,0,D,0,0)}
+function spawn(k,p={}){p.x=Math.random()*W;p.y=Math.random()*H;p.t=Math.random()*10;p.s=1+Math.random()*2;p.life=0;p.max=3+Math.random()*5;
+  if(k==='ember'){p.vx=(Math.random()-.5)*14;p.vy=-(16+Math.random()*34)}
+  else if(k==='snow'){p.vx=-8+Math.random()*16;p.vy=16+Math.random()*26}
+  else if(k==='sand'){p.vx=70+Math.random()*110;p.vy=(Math.random()-.5)*10;p.len=6+Math.random()*16}
+  else if(k==='rain'){p.vx=-50;p.vy=260+Math.random()*140}
+  else{p.vx=(Math.random()-.5)*12;p.vy=(Math.random()-.5)*10}
+  return p}
+function ambient(){
+  cancelAnimationFrame(fxRaf);fxRaf=0;sizeFx();ctx.clearRect(0,0,W,H);
+  if(!$('fxon').checked)return;
+  const a=AMB[cur],n=Math.round(a.n*Math.min(1.6,Math.max(.4,W*H/(1100*720))));
+  parts=Array.from({length:n},()=>spawn(a.k));last=performance.now();fxRaf=requestAnimationFrame(tick);
+}
+function tick(now){
+  const a=AMB[cur],dt=Math.min(.05,(now-last)/1000);last=now;ctx.clearRect(0,0,W,H);
+  for(const p of parts){
+    p.t+=dt;p.life+=dt;
+    if(a.k==='fly'||a.k==='mote'){p.vx+=(Math.random()-.5)*30*dt;p.vy+=(Math.random()-.5)*30*dt;p.vx*=.98;p.vy*=.98}
+    if(a.k==='ember'){p.vx+=Math.sin(p.t*2)*6*dt}
+    if(a.k==='snow'){p.vx+=Math.sin(p.t)*4*dt}
+    p.x+=p.vx*dt;p.y+=p.vy*dt;
+    const out=p.x<-20||p.x>W+20||p.y<-20||p.y>H+20;
+    if(out||(a.k==='ember'&&p.life>p.max)){spawn(a.k,p);if(a.k==='sand')p.x=-10;if(a.k==='rain'||a.k==='snow')p.y=-10;if(a.k==='ember'&&out)p.y=H+5;continue}
+    const s=Math.round(p.s*1.5);
+    if(a.k==='ember'){const al=Math.sin(Math.min(1,p.life/p.max)*Math.PI);ctx.shadowColor=`rgba(${a.c},${al.toFixed(3)})`;ctx.shadowBlur=9;ctx.fillStyle=`rgba(255,${190+(p.s*20|0)},120,${(.95*al).toFixed(3)})`;ctx.fillRect(p.x,p.y,s,s);ctx.shadowBlur=0}
+    else if(a.k==='snow'){ctx.fillStyle=`rgba(${a.c},.75)`;ctx.fillRect(p.x,p.y,s,s)}
+    else if(a.k==='sand'){ctx.strokeStyle=`rgba(${a.c},.28)`;ctx.lineWidth=p.s;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.len,p.y);ctx.stroke()}
+    else if(a.k==='rain'){ctx.strokeStyle=`rgba(${a.c},.32)`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.vx*.035,p.y+p.vy*.035);ctx.stroke()}
+    else{const al=.25+.75*Math.abs(Math.sin(p.t*1.6));ctx.shadowColor=`rgba(${a.c},${al.toFixed(3)})`;ctx.shadowBlur=a.k==='fly'?12:7;ctx.fillStyle=`rgba(${a.c},${(.9*al).toFixed(3)})`;ctx.fillRect(p.x,p.y,s,s);ctx.shadowBlur=0}
+  }
+  fxRaf=requestAnimationFrame(tick);
+}
+$('fxon').addEventListener('input',()=>{localStore('northwynAtlasFx',$('fxon').checked?'1':'0');ambient()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(fxRaf);fxRaf=0}else ambient()});
+const ro=new ResizeObserver(()=>{scalePins();drawLabels();if(fxRaf||$('fxon').checked)ambient()});ro.observe(svg);
+
+tabs();drawBase(true);refresh();info();banner();ambient();
+}
+</script>
+</body>
+</html>
