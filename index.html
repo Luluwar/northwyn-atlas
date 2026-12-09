@@ -445,7 +445,7 @@ function drawList(){
 function refresh(){buildPins();drawList()}
 function setView(){svg.setAttribute('viewBox',box.join(' '));scalePins();drawLabels()}
 function unpick(){if(!selected)return;selected=null;markSel();drawList();drawLabels();info()}
-function pick(p,fly){selected=p;markSel();drawList();drawLabels();info();
+function pick(p,fly){if(wbOn&&!(p.bEvent&&p.k==='WorldBoss'))wbClose();selected=p;markSel();drawList();drawLabels();info();
   if(fly){const[x,y]=pos(p);flyTo([x-300,y-190,600,380])}
   else{const b=$('list').querySelector('.on');b&&b.scrollIntoView({block:'nearest'})}}
 function listToggle(p){if(p.bEvent&&p.k==='WorldBoss'){if(selected!==p)pick(p,true);wbOpen(p.ev);return}if(selected===p){unpick();flyTo([...FULL])}else pick(p,true)}
@@ -496,7 +496,7 @@ svg.onpointermove=e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.c
   if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom(pinch/d);pinch=d;return}
   if(drag){const k=scale();box[0]=drag[2]-(e.clientX-drag[0])*k;box[1]=drag[3]-(e.clientY-drag[1])*k;svg.setAttribute('viewBox',box.join(' '))}};
 const end=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)drag=null};
-svg.onpointerup=e=>{if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<6)unpick();tap=null;end(e)};
+svg.onpointerup=e=>{if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<6){unpick();wbClose()}tap=null;end(e)};
 svg.onpointercancel=e=>{tap=null;end(e)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){unpick();return}if(e.target.tagName==='INPUT')return;if(e.key==='+'||e.key==='=')$('plus').click();if(e.key==='-')$('minus').click();if(e.key==='0')$('reset').click()});
 
