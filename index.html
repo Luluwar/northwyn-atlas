@@ -172,30 +172,59 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
 .wbbtn .tb.on{top:3px;right:3px;width:10px;height:10px;padding:0;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px var(--out),0 0 8px #ff4d5e;animation:tkp 1.2s ease-in-out infinite}
 .wbk{background:linear-gradient(#2a1018e6,#160a10e6)}.wbk .sk{width:auto;height:auto;background:none;box-shadow:none;transform:none;color:#ff8f99;font:20px/1 var(--b)}
 .wbk small{color:#e46a74}.tsep{flex:none;width:2px;margin:4px 2px;background:var(--line)}
-.wbwin{position:absolute;top:70px;left:14px;z-index:6;width:min(820px,calc(100% - 90px));max-height:calc(100% - 90px);overflow:auto;background:linear-gradient(#141827f8,#0d111ef8);box-shadow:var(--frame),0 16px 40px #000c;padding:16px 18px 18px;animation:infoin .25s ease-out}
-.wbwin .x{position:absolute;top:6px;right:6px;width:40px;height:40px;background:none;border:0;color:var(--mute);font:28px/1 var(--b);cursor:pointer}.wbwin .x:hover{color:var(--cream)}
-.wbwin h2{margin:0;font:30px/1 var(--t);color:#ff8f99}.wbsub{margin:6px 40px 14px 0;color:var(--mute);font:16px/1.3 var(--s)}
-.wbgrid{display:grid;grid-template-columns:280px 1fr;gap:16px}
-.wblist{display:flex;flex-direction:column;gap:6px}
-.wbr{display:flex;align-items:center;gap:10px;text-align:left;background:#0a0d16;border:0;box-shadow:0 0 0 1px #2a2f44;padding:8px 10px;color:var(--ink);font:inherit;cursor:pointer}
-.wbr:hover{box-shadow:0 0 0 1px var(--c)}.wbr.on{box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px var(--goldhi),inset 0 0 0 2px var(--out);background:var(--navy)}
-.wbr i{font-style:normal;color:#ff8f99;font-size:18px}.wbr span{flex:1}.wbr b{display:block;font:17px/1.05 var(--b);font-weight:normal;color:var(--cream)}.wbr small{font:13px/1.2 var(--s);color:var(--mute)}
-.wbr em{font:17px/1 var(--t);font-style:normal;color:var(--goldhi);white-space:nowrap}
-.wbr.live{background:linear-gradient(#a82a3d,#6e1624);animation:tkp 1.6s ease-in-out infinite}.wbr.live em,.wbr.live small{color:var(--cream)}
-.wbdet h3{margin:0;border:0;padding:0;font:26px/1.05 var(--t)}.wbev{margin:2px 0 10px;color:var(--mute);font:16px var(--s)}
-.wbdet h4{font:19px/1 var(--t);color:var(--gold);margin:14px 0 8px}
-.wbdet .dact{margin-top:14px}.dact .alt{background:var(--bg2);box-shadow:var(--gild);color:var(--ink)}
-.wbhero{display:flex;gap:14px;align-items:flex-start}.wbhero img{flex:none;width:96px;height:96px;object-fit:contain;background:radial-gradient(#3a1420,#0a0d16 70%);box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px #e46a74;padding:4px}
-.wbst{display:flex;flex-wrap:wrap;gap:6px}.wbst span{background:#0a0d16;box-shadow:0 0 0 1px #2a2f44;padding:5px 8px;font:16px/1.1 var(--b);color:var(--cream)}.wbst small{display:block;font:12px/1 var(--s);color:var(--mute);margin-bottom:2px}
-.wbloc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px;padding:10px 12px;background:#0a0d16;box-shadow:0 0 0 1px var(--goldlo);font:17px/1.25 var(--s)}
-.wbloc b{font:19px var(--b);font-weight:normal;color:var(--goldhi)}.wbloc small{display:block;color:var(--mute);font-size:15px;margin-top:3px}
-.wbloc button{flex:none;background:linear-gradient(#a82a3d,var(--crimson) 55%,#6e1624);color:var(--cream);border:0;box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px var(--goldhi),inset 0 0 0 2px var(--out),inset 0 3px 0 #c4485a;padding:10px 14px;font:19px/1 var(--b);cursor:pointer;min-height:44px}
-.wbloc button:hover{filter:brightness(1.12)}
-.wbph{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.wbph li{background:#0a0d16;box-shadow:0 0 0 1px #2a2f44;padding:7px 10px;font:15px/1.35 var(--s)}
-.wbph b{display:block;font:16px/1 var(--b);font-weight:normal;color:var(--goldhi);margin-bottom:3px}.wbph span{display:block}.wbph .op{color:var(--mute)}
-.wbsk{margin:0;padding:0;list-style:none;font:15px/1.35 var(--s)}.wbsk li{margin:3px 0}.wbsk b{font:16px var(--b);font-weight:normal;color:var(--cream)}
-.wbaa{display:flex;flex-wrap:wrap;gap:5px}.wbaa span{font:15px/1 var(--b);background:#0a0d16;box-shadow:0 0 0 1px #2a2f44;padding:5px 7px}.wbaa small{font:12px var(--s);color:#ff8f99;margin-left:6px}
-.wbr img{width:34px;height:34px;object-fit:contain;flex:none}
+.wbwin{position:absolute;top:66px;left:14px;z-index:6;width:min(900px,calc(100% - 90px));height:min(660px,calc(100% - 84px));display:grid;grid-template-rows:auto 1fr;background:#0b0e19;box-shadow:var(--frame),0 18px 50px #000d;animation:infoin .25s ease-out;overflow:hidden}
+.wbhead{display:flex;align-items:center;gap:14px;padding:12px 56px 12px 18px;background:linear-gradient(#5a1624,#2a0b14);box-shadow:inset 0 -2px 0 var(--out),inset 0 -3px 0 #a16d3f}
+.wbhead h2{margin:0;font:32px/1 var(--t);background:linear-gradient(#ffe39a,var(--goldhi) 45%,var(--goldlo));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 var(--out));white-space:nowrap}
+.wbhead p{margin:0;color:#ead9c8;font:16px/1.3 var(--s)}
+.wbwin .x{position:absolute;top:10px;right:10px;width:40px;height:40px;background:#0009;border:0;box-shadow:var(--gild);color:var(--cream);font:26px/1 var(--b);cursor:pointer}.wbwin .x:hover{color:var(--goldhi)}
+.wbgrid{display:grid;grid-template-columns:270px 1fr;min-height:0}
+.wblist{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#080a12;box-shadow:inset -2px 0 0 var(--out),inset -3px 0 0 #2a2f44}
+.wbr{position:relative;display:grid;grid-template-columns:54px 1fr;gap:4px 10px;align-items:center;text-align:left;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 10%,#0d111e),#0d111e);border:0;box-shadow:0 0 0 1px #2a2f44;padding:8px 10px 8px 8px;color:var(--ink);font:inherit;cursor:pointer}
+.wbr:hover{box-shadow:0 0 0 1px var(--a)}
+.wbr.on{box-shadow:0 0 0 1px var(--out),inset 0 0 0 2px var(--goldhi);background:linear-gradient(90deg,color-mix(in srgb,var(--a) 22%,#141827),#141827)}
+.wbr img{grid-row:span 2;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a) 60%,transparent))}
+.wbr b{font:20px/1 var(--t);font-weight:normal;color:var(--cream)}
+.wbr small{font:15px/1.1 var(--b);color:#c9c2b4}
+.wbr em{position:absolute;right:10px;top:9px;font:16px/1 var(--b);font-style:normal;color:var(--goldhi)}
+.wbr.live{box-shadow:0 0 0 1px var(--out),inset 0 0 0 2px #ff6b7a}.wbr.live em{color:#fff;background:var(--crimson);padding:3px 5px;animation:tkp 1.2s ease-in-out infinite}
+.wbdet{overflow:auto;min-height:0}
+.wbhero{position:relative;display:flex;gap:18px;align-items:center;padding:18px 20px;background:radial-gradient(ellipse at 18% 50%,color-mix(in srgb,var(--a) 35%,transparent),transparent 60%),linear-gradient(#141827,#0b0e19);box-shadow:inset 0 -1px 0 #2a2f44}
+.wbhero img{flex:none;width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 6px 10px #000c) drop-shadow(0 0 14px color-mix(in srgb,var(--a) 50%,transparent))}
+.wbhero h3{margin:0;border:0;padding:0;font:42px/0.95 var(--t);color:var(--cream);text-shadow:0 2px 0 var(--out)}
+.wbhero .ep{font:22px/1.1 var(--b);color:var(--a);margin:4px 0 2px}
+.wbhero .ev{font:16px/1.3 var(--b);color:#c9c2b4}
+.wbcd{display:inline-flex;flex-direction:column;margin-top:10px;padding:8px 12px;background:#0a0d16d0;box-shadow:var(--gild)}
+.wbcd b{font:28px/1 var(--t);font-weight:normal;color:var(--goldhi)}.wbcd small{font:15px/1.2 var(--b);color:#c9c2b4;margin-top:3px}
+.wbcd.on{background:linear-gradient(#a82a3d,#6e1624);animation:tkp 1.4s ease-in-out infinite}.wbcd.on b{color:#fff}.wbcd.on small{color:#f3d6d9}
+.wbst{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#2a2f44;box-shadow:inset 0 -1px 0 #2a2f44}
+.wbst span{background:#0d111e;padding:9px 10px;font:21px/1 var(--b);color:var(--cream);text-align:center}
+.wbst small{display:block;font:14px/1 var(--b);color:#a9a294;margin-bottom:5px}
+.wbtabs{display:flex;gap:4px;padding:12px 18px 0;border-bottom:2px solid #2a2f44}
+.wbtabs button{background:none;border:0;color:#a9a294;font:20px/1 var(--b);padding:9px 14px 10px;cursor:pointer;margin-bottom:-2px;border-bottom:2px solid transparent}
+.wbtabs button:hover{color:var(--cream)}.wbtabs button[aria-selected=true]{color:var(--goldhi);border-bottom-color:var(--goldhi)}
+.wbpane{padding:16px 20px 22px;font:18px/1.4 var(--s);color:#e6dfd0}
+.wbpane h4{font:20px/1 var(--t);color:var(--gold);margin:16px 0 8px}.wbpane h4:first-child{margin-top:0}
+.wbloc{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center}
+.wbmm{position:relative;width:180px;height:180px;background-color:#05060c;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:var(--frame)}
+.wbmm i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px #fff,0 0 0 4px #09060b,0 0 16px #ff4d5e;animation:tkp 1.2s ease-in-out infinite}
+.wbmm span{position:absolute;inset:auto 0 0;padding:3px 6px;font:13px/1 var(--b);color:#c9c2b4;background:#000a}
+.wbloc dl{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:18px/1.25 var(--s)}.wbloc dt{color:#a9a294}.wbloc dd{margin:0;color:var(--cream)}
+.wbgo{background:linear-gradient(#a82a3d,var(--crimson) 55%,#6e1624);color:var(--cream);border:0;box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px var(--goldhi),inset 0 0 0 2px var(--out),inset 0 3px 0 #c4485a;padding:12px 18px;font:21px/1 var(--b);cursor:pointer;min-height:46px}
+.wbgo:hover{filter:brightness(1.12)}
+.wbtimes{display:flex;flex-wrap:wrap;gap:6px}.wbtimes span{font:17px/1 var(--b);background:#0d111e;box-shadow:0 0 0 1px #2a2f44;padding:8px 10px}.wbtimes span:first-child{color:var(--goldhi);box-shadow:0 0 0 1px var(--goldlo)}
+.wbtimes small{color:#a9a294;margin-left:6px;font-size:15px}
+.wbph{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:ph}
+.wbph li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.wbph li::before{counter-increment:ph;content:counter(ph);display:grid;place-items:center;width:44px;height:44px;font:24px/1 var(--t);color:var(--out);background:linear-gradient(#ffe39a,var(--goldhi) 45%,var(--goldlo));box-shadow:0 0 0 1px var(--out),inset 0 -3px 0 #8a5a30}
+.wbph li.boss::before{background:linear-gradient(#ff8f99,#c4485a 50%,#6e1624);color:#fff;content:"☠"}
+.wbph div{background:#0d111e;box-shadow:0 0 0 1px #2a2f44;padding:9px 12px}
+.wbph p{margin:2px 0;font:18px/1.3 var(--s)}.wbph .op{color:#a9a294}.wbph small{color:#a9a294;font:15px var(--b);margin-left:6px}
+.wbsk{margin:0;padding:0;list-style:none;display:grid;gap:8px}.wbsk li{background:#0d111e;box-shadow:0 0 0 1px #2a2f44;padding:9px 12px}.wbsk b{display:block;font:19px/1 var(--b);font-weight:normal;color:var(--cream);margin-bottom:4px}
+.wbaa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.wbaa div{background:#0d111e;box-shadow:0 0 0 1px #2a2f44;padding:9px 12px}
+.wbaa h5{margin:0 0 6px;font:16px/1 var(--b);color:#ff8f99}.wbaa p{margin:3px 0;font:17px/1.25 var(--s)}
+.wblim{font:17px var(--b);color:#c9c2b4;margin:12px 0 0}
+.dact .alt{background:var(--bg2);box-shadow:var(--gild);color:var(--ink)}
+body.wbopen #info{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.zone{display:none}}
 @media(max-width:760px){
   h1 img{height:32px}h1 span{font-size:28px}
@@ -205,7 +234,7 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
   main{grid-template-columns:1fr}
   #view{height:62vh;min-height:360px}
   #ticker{right:66px;top:10px;left:10px}
-  .wbbtn{order:2;margin-left:auto;font-size:17px;padding:7px 10px}.wbwin{left:8px;top:60px;width:calc(100% - 16px)}.wbgrid{grid-template-columns:1fr}.tk small{display:none}
+  .wbbtn{order:2;margin-left:auto;font-size:17px;padding:7px 10px}.wbwin{left:6px;top:58px;width:calc(100% - 12px);height:calc(100% - 66px)}.wbgrid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.wblist{flex-direction:row;overflow-x:auto;padding:8px}.wbr{flex:none;width:200px}.wbhero img{width:96px;height:96px}.wbhero h3{font-size:32px}.wbst{grid-template-columns:repeat(3,1fr)}.wbloc{grid-template-columns:1fr}.wbaa{grid-template-columns:1fr}.wbhead p{display:none}.tk small{display:none}
   .medals{grid-template-columns:1fr}
   aside{box-shadow:inset 0 2px 0 var(--out),inset 0 3px 0 var(--bronze),inset 0 5px 0 var(--out)}
 }
@@ -224,7 +253,7 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="zone" id="zone" aria-hidden="true"><small>Región</small><b></b></div>
   <div id="ticker" aria-label="Próximos eventos con horario"></div>
-  <div id="wbwin" class="wbwin" hidden role="dialog" aria-label="Jefes de mundo"><button class="x" aria-label="Cerrar">×</button><h2>Jefes de mundo</h2><p class="wbsub">Uno cada 3 horas (00:00, 03:00… 21:00 del servidor), de menor a mayor nivel: cada jefe vuelve unas 18 horas después, a otra hora.</p><div class="wbgrid"><div id="wblist" class="wblist"></div><div id="wbdet" class="wbdet"></div></div></div>
+  <div id="wbwin" class="wbwin" hidden role="dialog" aria-label="Jefes de mundo"><div class="wbhead"><h2>☠ Jefes de mundo</h2><p>Uno cada 3 horas, por turnos: cada jefe vuelve unas 18 horas después, a otra hora.</p></div><button class="x" aria-label="Cerrar">×</button><div class="wbgrid"><div id="wblist" class="wblist"></div><div id="wbdet" class="wbdet"></div></div></div>
   <div id="tools"><button class="btn" id="plus" aria-label="Acercar">+</button><button class="btn" id="minus" aria-label="Alejar">−</button><button class="btn" id="reset" aria-label="Encuadrar mapa">⤢</button></div>
   <div id="info"><h2>Elige un punto</h2><p>Toca un marcador o un nombre de la lista.</p></div>
 </section>
@@ -317,7 +346,7 @@ function drawBase(fade){
 }
 
 function visible(){const q=norm($('search').value.trim());return map().pois.filter(p=>(p.bSecret?$('secret').checked:$('poi').checked)&&(!$('hide').checked||!done[key(p)])&&norm(p.name).includes(q))}
-const toggle=p=>selected===p?unpick():pick(p,false);
+const toggle=p=>{if(p.bEvent&&p.k==='WorldBoss'){if(selected!==p)pick(p,false);wbOpen(p.ev);return}selected===p?unpick():pick(p,false)};
 
 function buildPins(){
   const g=$('pins');g.replaceChildren();pinEl.clear();
@@ -418,7 +447,7 @@ function unpick(){if(!selected)return;selected=null;markSel();drawList();drawLab
 function pick(p,fly){selected=p;markSel();drawList();drawLabels();info();
   if(fly){const[x,y]=pos(p);flyTo([x-300,y-190,600,380])}
   else{const b=$('list').querySelector('.on');b&&b.scrollIntoView({block:'nearest'})}}
-function listToggle(p){if(selected===p){unpick();flyTo([...FULL])}else pick(p,true)}
+function listToggle(p){if(p.bEvent&&p.k==='WorldBoss'){if(selected!==p)pick(p,true);wbOpen(p.ev);return}if(selected===p){unpick();flyTo([...FULL])}else pick(p,true)}
 function toggleDone(p){
   const d=!done[key(p)];done[key(p)]=d;save();
   const pin=pinEl.get(p);pin&&pin.classList.toggle('done',d);if(d)burst(p);
@@ -535,29 +564,45 @@ const SCH=EVD.filter(e=>e.sched.length);
 const WB=EVD.filter(e=>e.k==='WorldBoss').sort((a,b)=>a.lvl-b.lvl);
 const WBN={TrollKing:'Mossjaw, el Rey Trol',TheWhiteout:'Hrimvald, el Wyrm de Escarcha',TheGreatTempest:'Thalgor, el Leviatán de la Tormenta',TheEruption:'Pyrathos, el Draco de Ceniza',NightOfBells:'Vharoth, el Wyrm de las Tumbas',TheAbyssWakes:'Gorgath, la Fauce Profunda'};
 const nearPoi=a=>{const m=maps.find(m=>m.map===a.map);if(!m)return'';let b=null,d=1e9;for(const p of m.pois){if(p.bSecret)continue;const k=Math.hypot(p.x-a.x,p.y-a.y);if(k<d){d=k;b=p}}return b?b.name:''};
-let wbOn=false,wbSel=null,wbRows=[];
-function wbOpen(e){wbOn=true;$('wbwin').hidden=false;$('wbbtn').setAttribute('aria-pressed',true);wbList(e||null);$('wbwin').querySelector('.x').focus()}
-function wbClose(){if(!wbOn)return;wbOn=false;$('wbwin').hidden=true;$('wbbtn').setAttribute('aria-pressed',false)}
-function wbOrder(){const now=Date.now();return WB.map(e=>({e,t:occ(e,1)[0]})).filter(x=>x.t).sort((a,b)=>a.t-b.t)}
-function wbList(pick){const L=$('wblist');L.replaceChildren();wbRows=[];const o=wbOrder();if(!wbSel||pick)wbSel=pick||o[0].e;
-  for(const{e,t}of o){const b=document.createElement('button');b.className='wbr'+(e===wbSel?' on':'');b.style.setProperty('--c',evc(e));
-    b.innerHTML=`${WBD[e.id]?`<img src="${WBD[e.id].img}" alt="">`:'<i>☠</i>'}<span><b>${esc(WBN[e.id])}</b><small>${e.areas[0].map} · Nv ${e.lvl}</small></span><em></em>`;b.onclick=()=>{wbSel=e;wbList()};L.append(b);wbRows.push({b,e,t})}
+let wbOn=false,wbSel=null,wbRows=[],wbTab='loc';
+const ACC={TrollKing:'#8fd16a',TheWhiteout:'#9fd8ff',TheGreatTempest:'#5fd6c8',TheEruption:'#ff9a4a',NightOfBells:'#c4a3ff',TheAbyssWakes:'#5fe0ff'};
+const wbName=e=>{const n=WBN[e.id]||e.name,i=n.indexOf(',');return i<0?[n,'']:[n.slice(0,i),n.slice(i+1).trim()]};
+function wbOpen(e){wbOn=true;$('wbwin').hidden=false;document.body.classList.add('wbopen');$('wbbtn').setAttribute('aria-pressed',true);if(e)wbTab='loc';wbList(e||null);$('wbwin').querySelector('.x').focus()}
+function wbClose(){if(!wbOn)return;wbOn=false;$('wbwin').hidden=true;document.body.classList.remove('wbopen');$('wbbtn').setAttribute('aria-pressed',false)}
+function wbOrder(){return WB.map(e=>({e,t:occ(e,1)[0]}))}
+function wbList(pick){const L=$('wblist');L.replaceChildren();wbRows=[];const o=wbOrder();
+  if(pick)wbSel=pick;if(!wbSel){const n=o.filter(x=>x.t).sort((a,b)=>a.t-b.t)[0];wbSel=n?n.e:o[0].e}
+  for(const{e,t}of o){const[n]=wbName(e),b=document.createElement('button');b.className='wbr'+(e===wbSel?' on':'');b.style.setProperty('--a',ACC[e.id]||'#e46a74');
+    b.innerHTML=`<img src="${WBD[e.id]?.img||''}" alt=""><b>${esc(n)}</b><small>Nv ${e.lvl} · ${e.areas[0].map}</small><em></em>`;
+    b.onclick=()=>{wbSel=e;wbList()};L.append(b);wbRows.push({b,e,t})}
   wbDetail();wbTick()}
-function wbTick(){const now=Date.now();let stale=false;for(const r of wbRows){const end=r.t+live(r.e);if(end<=now){stale=true;continue}const on=r.t<=now;r.b.classList.toggle('live',on);r.b.querySelector('em').textContent=on?'EN CURSO':until(r.t).replace(/^en /,'')}
+function wbTick(){const now=Date.now();let stale=false;
+  for(const r of wbRows){if(!r.t)continue;const end=r.t+live(r.e);if(end<=now){stale=true;continue}const on=r.t<=now;r.b.classList.toggle('live',on);r.b.querySelector('em').textContent=on?'EN CURSO':until(r.t).replace(/^en /,'')}
+  const c=$('wbcd');if(c&&wbSel){const t=occ(wbSel,1)[0];if(t){const on=t<=now;c.classList.toggle('on',on);c.querySelector('b').textContent=on?'¡En curso!':'Sale '+until(t);c.querySelector('small').textContent=on?`Quedan ${Math.max(1,Math.ceil((t+live(wbSel)-now)/6e4))} min`:`${dayLbl(t)} a las ${hm(t)} del servidor · ${lt(t)} tu hora`}}
   if(stale)wbList()}
-function wbDetail(){const e=wbSel,a=e.areas[0],nx=occ(e,3),D=$('wbdet'),W=WBD[e.id]||{},bp=e.boss||{x:a.x,y:a.y},z=nearPoi({map:a.map,x:bp.x,y:bp.y}),nf=x=>x.toLocaleString('es');
-  const st=[...new Set(e.obj.map(o=>o.st))].map(s=>e.obj.filter(o=>o.st===s));
-  D.innerHTML=`<div class="wbhero">${W.img?`<img src="${W.img}" alt="" width="96" height="96">`:''}<div><h3 style="color:${evc(e)}">${esc(WBN[e.id])}</h3><p class="wbev">${esc(e.name)} · Nivel ${e.lvl} · ${e.dur} min · hasta ${e.maxP} jugadores</p>
-  ${W.hp?`<div class="wbst"><span><small>Vida</small>${nf(W.hp)}</span><span><small>Ataque</small>${W.ap}</span><span><small>Defensa</small>${W.def}</span><span><small>Te ve a</small>${W.see} casillas</span><span><small>Se enfurece</small>a los ${Math.round(W.enr/60)} min</span></div>`:''}</div></div>
-  <div class="wbloc"><div><b>${a.map}</b>${z?` · cerca de ${esc(z)}`:''}<small>Punto exacto donde sale: X ${bp.x} · Y ${bp.y} · arena de ${a.r} casillas</small></div><button data-k="go">Ir al punto exacto</button></div>
-  <h4>Próximas veces</h4><div class="next3">${nx.map(t=>`<span>${dayLbl(t)} ${hm(t)} · ${t<=Date.now()?'en curso':until(t)}</span>`).join('')}</div>
-  ${st.length>1?`<h4>Fases</h4><ol class="wbph">${st.map((os,i)=>`<li><b>Fase ${i+1}</b>${os.map(o=>`<span class="${o.opt?'op':''}">${OI[o.k]||'•'} ${esc(o.t)}${o.n?` (${o.n})`:''}${o.cap?` · ${o.cap} s`:''}${o.lim?` · ${Math.round(o.lim/60)} min`:''}${o.opt?' · opcional':''}</span>`).join('')}</li>`).join('')}</ol>`:''}
-  ${W.sk?`<h4>Habilidades</h4><ul class="wbsk">${W.sk.map(([n,d])=>`<li><b>${esc(n)}</b> ${esc(d)}</li>`).join('')}</ul>`:''}
-  ${W.aa?`<h4>Ataques en área</h4><div class="wbaa">${W.aa.map(([n,g])=>`<span>${esc(n)}<small>${g}</small></span>`).join('')}</div>`:''}
-  <h4>Recompensas · ${e.day} al día, ${e.week} a la semana</h4><div class="medals">${medal(e.rw.b,e.con&&e.con.b,'mb','Bronce')}${medal(e.rw.s,e.con&&e.con.s,'ms','Plata')}${medal(e.rw.g,e.con&&e.con.g,'mg','Oro')}</div>`;
-  D.querySelector('[data-k=go]').onclick=()=>goPoint(e);D.scrollTop=0}
+const wkCount=e=>{let n=0;for(let d=0;d<7;d++)for(const s of e.sched)if(s.every)n+=Math.floor(1440/s.every);else if(!s.d||s.d.includes(d))n+=(s.t||[]).length;return n};
+function wbPane(e){const a=e.areas[0],W=WBD[e.id]||{},bp=e.boss||{x:a.x,y:a.y},z=nearPoi({map:a.map,x:bp.x,y:bp.y});
+  if(wbTab==='loc'){const k=180/110,img=IMG[a.map];
+    return`<div class="wbloc"><div class="wbmm" style="background-image:url('${img}');background-size:${512*k}px;background-position:${-(bp.x*k-90)}px ${-(bp.y*k-90)}px"><i></i><span>Vista desde arriba</span></div>
+    <div><dl><dt>Mapa</dt><dd>${a.map}</dd>${z?`<dt>Zona</dt><dd>Cerca de ${esc(z)}</dd>`:''}<dt>Punto</dt><dd>X ${bp.x} · Y ${bp.y}</dd><dt>Arena</dt><dd>${a.r} casillas de radio</dd></dl>
+    <button class="wbgo" data-k="go">Ir al punto exacto</button></div></div>
+    <h4>Próximas veces</h4><div class="wbtimes">${occ(e,3).map(t=>`<span>${dayLbl(t)} ${hm(t)}<small>${t<=Date.now()?'en curso':until(t)}</small></span>`).join('')}</div>`}
+  if(wbTab==='ph'){const st=[...new Set(e.obj.map(o=>o.st))],last=Math.max(...st);
+    return`<ol class="wbph">${st.map(s=>`<li class="${s===last?'boss':''}"><div>${e.obj.filter(o=>o.st===s).map(o=>`<p class="${o.opt?'op':''}">${esc(o.t)}${o.n?`<small>${o.n} enemigos</small>`:''}${o.cap?`<small>captura ${o.cap} s</small>`:''}${o.lim?`<small>${Math.round(o.lim/60)} min</small>`:''}${o.opt?'<small>opcional</small>':''}</p>`).join('')}</div></li>`).join('')}</ol>`}
+  if(wbTab==='atk'){const G=[['Siempre',x=>x==='siempre'||x.startsWith('sobre')],['Bajo 65% de vida',x=>x==='bajo 65%'],['Bajo 30% de vida',x=>x==='bajo 30%']];
+    return`${W.sk?`<h4>Habilidades</h4><ul class="wbsk">${W.sk.map(([n,d])=>`<li><b>${esc(n)}</b>${esc(d)}</li>`).join('')}</ul>`:''}
+    ${W.aa?`<h4>Ataques en área</h4><div class="wbaa">${G.map(([h,f])=>{const l=W.aa.filter(x=>f(x[1]));return l.length?`<div><h5>${h}</h5>${l.map(x=>`<p>${esc(x[0])}${x[1].startsWith('sobre')?' <small style="color:#a9a294">(solo '+x[1]+')</small>':''}</p>`).join('')}</div>`:''}).join('')}</div>`:''}`}
+  return`<div class="medals">${medal(e.rw.b,e.con&&e.con.b,'mb','Bronce')}${medal(e.rw.s,e.con&&e.con.s,'ms','Plata')}${medal(e.rw.g,e.con&&e.con.g,'mg','Oro')}</div><p class="wblim">Cada personaje cobra la recompensa de este jefe como máximo <b>${e.day} veces por día del servidor</b> y <b>${e.week} por semana</b>. Sale ${wkCount(e)} veces por semana: las demás puedes jugarlas, pero sin recompensa. Si el evento falla, recibes el ${pc(e.failScale??0)} de la medalla.</p>`}
+function wbDetail(){const e=wbSel,W=WBD[e.id]||{},D=$('wbdet'),[n,ep]=wbName(e),nf=x=>x.toLocaleString('es');D.style.setProperty('--a',ACC[e.id]||'#e46a74');
+  D.innerHTML=`<div class="wbhero">${W.img?`<img src="${W.img}" alt="">`:''}<div><h3>${esc(n)}</h3>${ep?`<div class="ep">${esc(ep)}</div>`:''}<div class="ev">${esc(e.name)} · Nivel ${e.lvl} · ${e.dur} min · hasta ${e.maxP} jugadores</div><div class="wbcd" id="wbcd"><b></b><small></small></div></div></div>
+  ${W.hp?`<div class="wbst"><span><small>Vida</small>${nf(W.hp)}</span><span><small>Ataque</small>${W.ap}</span><span><small>Defensa</small>${W.def}</span><span><small>Te ve a</small>${W.see} casillas</span><span><small>Se enfurece</small>${Math.round(W.enr/60)} min</span></div>`:''}
+  <div class="wbtabs" role="tablist">${[['loc','Ubicación'],['ph','Fases'],['atk','Ataques'],['rw','Recompensas']].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===wbTab}">${l}</button>`).join('')}</div>
+  <div class="wbpane" id="wbpane">${wbPane(e)}</div>`;
+  D.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{wbTab=b.dataset.t;D.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));$('wbpane').innerHTML=wbPane(e);bindPane(e)});
+  bindPane(e);D.scrollTop=0;wbTick()}
+function bindPane(e){const g=$('wbpane').querySelector('[data-k=go]');if(g)g.onclick=()=>goPoint(e)}
 function goPoint(e){wbClose();goMap(e,0);const b=e.boss;if(!b||e.areas[0].map!==cur)return;const[x,y]=pos(b);flyTo([x-110,y-70,220,140],750)}
-function wbBadge(){const o=wbOrder()[0],b=$('wbbtn').querySelector('.tb');if(!o){b.hidden=true;return}const on=o.t<=Date.now();b.hidden=!on&&o.t-Date.now()>HR;b.className='tb'+(on?' on':'');b.textContent=on?'':Math.max(1,Math.round((o.t-Date.now())/6e4))+'m'}
+function wbBadge(){const o=wbOrder().filter(x=>x.t).sort((x,y)=>x.t-y.t)[0],b=$('wbbtn').querySelector('.tb');if(!o){b.hidden=true;return}const on=o.t<=Date.now();b.hidden=!on&&o.t-Date.now()>HR;b.className='tb'+(on?' on':'');b.textContent=on?'':Math.max(1,Math.round((o.t-Date.now())/6e4))+'m'}
 $('wbbtn').onclick=()=>wbOn?wbClose():wbOpen();$('wbwin').querySelector('.x').onclick=wbClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wbOn&&!openId){e.stopImmediatePropagation();wbClose()}},true);
 const isLive=e=>{if(!e.sched.length)return false;const t=occ(e,1)[0];return!!t&&t<=Date.now()};
@@ -600,7 +645,7 @@ function openEv(e){if(!e)return;if(!openId)lastFocus=document.activeElement;open
   ${nx.length?`<h4>Próximas veces</h4><div class="next3">${nx.map(t=>`<span>${dayLbl(t)} ${hm(t)} · ${until(t)}</span>`).join('')}</div><p style="color:var(--mute);font:15px var(--s);margin:8px 0 0">Hora del servidor (${tzs.selectedOptions[0].textContent}). La primera en tu hora: ${lt(nx[0])}.${e.sched[0].ann?` Se anuncia ${e.sched[0].ann} min antes; puedes unirte hasta ${e.sched[0].late} min tarde.`:''}</p>`:`<h4>Cómo empieza</h4><p style="font:18px/1.35 var(--s);margin:0">${esc(e.when)}.${e.cd?` Después tarda al menos ${e.cd} min en volver.`:''}</p>`}
   ${e.obj.length?`<h4>Objetivos</h4><ul>${e.obj.map(o=>`<li data-i="${OI[o.k]||'•'}">${esc(o.t)}</li>`).join('')}</ul>`:''}
   <h4>Recompensas por medalla</h4><div class="medals">${medal(e.rw.b,e.con&&e.con.b,'mb','Bronce')}${medal(e.rw.s,e.con&&e.con.s,'ms','Plata')}${medal(e.rw.g,e.con&&e.con.g,'mg','Oro')}</div>
-  <h4>Detalles</h4><dl class="kv">${e.dur?`<dt>Duración</dt><dd>${e.dur} min</dd>`:''}${e.prep?`<dt>Preparación</dt><dd>${e.prep} s antes de empezar</dd>`:''}${e.maxP?`<dt>Jugadores</dt><dd>Se hace más difícil hasta ${e.maxP} jugadores</dd>`:''}${e.day||e.week?`<dt>Límite</dt><dd>${[e.day?e.day+' recompensas al día':'',e.week?e.week+' a la semana':''].filter(Boolean).join(' · ')}</dd>`:''}${e.failScale!=null?`<dt>Si se falla</dt><dd>${pc(e.failScale)} de la recompensa</dd>`:''}${e.global?'<dt>Aviso</dt><dd>Se anuncia a todo el reino</dd>':''}${e.areas.map((a,i)=>`<dt>${e.areas.length>1?'Zona '+(i+1):'Zona'}</dt><dd>${a.map} · X ${a.x} · Y ${a.y}${a.r?' · radio '+a.r:''}</dd>`).join('')}</dl>
+  <h4>Detalles</h4><dl class="kv">${e.dur?`<dt>Duración</dt><dd>${e.dur} min</dd>`:''}${e.prep?`<dt>Preparación</dt><dd>${e.prep} s antes de empezar</dd>`:''}${e.maxP?`<dt>Jugadores</dt><dd>Se hace más difícil hasta ${e.maxP} jugadores</dd>`:''}${e.day||e.week?`<dt>Límite</dt><dd>${[e.day?e.day+' recompensas al día':'',e.week?e.week+' a la semana':''].filter(Boolean).join(' · ')}, por personaje</dd>`:''}${e.failScale!=null?`<dt>Si se falla</dt><dd>${pc(e.failScale)} de la recompensa</dd>`:''}${e.global?'<dt>Aviso</dt><dd>Se anuncia a todo el reino</dd>':''}${e.areas.map((a,i)=>`<dt>${e.areas.length>1?'Zona '+(i+1):'Zona'}</dt><dd>${a.map} · X ${a.x} · Y ${a.y}${a.r?' · radio '+a.r:''}</dd>`).join('')}</dl>
   ${e.chain?`<h4>Cadena · ${esc(e.chain)}</h4><div class="flow">${chainOf(e).map(x=>`<button data-id="${x.id}" class="${x===e?'cur':''}">${esc(x.name)}${x.ok.length?` <span style="color:var(--mute)">→ si se gana: ${x.ok.map(y=>esc(EVBYID[y.id]?.name||y.id)).join(', ')}</span>`:''}${x.fail.length&&x.fail.map(y=>y.id).join()!==x.ok.map(y=>y.id).join()?` <span style="color:var(--mute)">· si se pierde: ${x.fail.map(y=>esc(EVBYID[y.id]?.name||y.id)).join(', ')}</span>`:''}</button>`).join('')}</div>`:''}
   <div class="dact">${e.areas.map((a,i)=>`<button data-a="${i}">Ver en el mapa${e.areas.length>1?' · zona '+(i+1):''}</button>`).join('')}</div>`;
   P.querySelector('.x').onclick=closeEv;P.querySelectorAll('.flow button:not(.cur)').forEach(b=>b.onclick=()=>openEv(EVBYID[b.dataset.id]));
