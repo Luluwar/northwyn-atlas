@@ -556,7 +556,7 @@ function wbDetail(){const e=wbSel,a=e.areas[0],nx=occ(e,3),D=$('wbdet'),W=WBD[e.
   ${W.aa?`<h4>Ataques en área</h4><div class="wbaa">${W.aa.map(([n,g])=>`<span>${esc(n)}<small>${g}</small></span>`).join('')}</div>`:''}
   <h4>Recompensas · ${e.day} al día, ${e.week} a la semana</h4><div class="medals">${medal(e.rw.b,e.con&&e.con.b,'mb','Bronce')}${medal(e.rw.s,e.con&&e.con.s,'ms','Plata')}${medal(e.rw.g,e.con&&e.con.g,'mg','Oro')}</div>`;
   D.querySelector('[data-k=go]').onclick=()=>goPoint(e);D.scrollTop=0}
-function goPoint(e){wbClose();goMap(e,0);const b=e.boss;if(!b||e.areas[0].map!==cur)return;const[x,y]=pos(b);flyTo([x-190,y-120,380,240],700)}
+function goPoint(e){wbClose();goMap(e,0);const b=e.boss;if(!b||e.areas[0].map!==cur)return;const[x,y]=pos(b);flyTo([x-110,y-70,220,140],750)}
 function wbBadge(){const o=wbOrder()[0],b=$('wbbtn').querySelector('.tb');if(!o){b.hidden=true;return}const on=o.t<=Date.now();b.hidden=!on&&o.t-Date.now()>HR;b.className='tb'+(on?' on':'');b.textContent=on?'':Math.max(1,Math.round((o.t-Date.now())/6e4))+'m'}
 $('wbbtn').onclick=()=>wbOn?wbClose():wbOpen();$('wbwin').querySelector('.x').onclick=wbClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wbOn&&!openId){e.stopImmediatePropagation();wbClose()}},true);
