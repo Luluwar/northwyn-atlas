@@ -473,9 +473,9 @@ const ro=new ResizeObserver(()=>{scalePins();drawLabels();if(fxRaf||$('fxon').ch
 
 const HR=36e5,DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],REG=maps.map(m=>m.map);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let tz=+(localStore('northwynTz')||0);if(!(tz>=-12&&tz<=14))tz=0;
+let tz=+(localStore('northwynTz2')??-3);if(!(tz>=-12&&tz<=14))tz=-3;
 const tzs=$('tz');for(let o=-12;o<=14;o++){const x=document.createElement('option');x.value=o;x.textContent='UTC'+(o<0?'−'+-o:'+'+o);if(o===tz)x.selected=true;tzs.append(x)}
-tzs.onchange=()=>{tz=+tzs.value;localStore('northwynTz',tz);ticker();tabs();drawAreas();if(openId)openEv(EVBYID[openId]);info()};
+tzs.onchange=()=>{tz=+tzs.value;localStore('northwynTz2',tz);ticker();tabs();drawAreas();if(openId)openEv(EVBYID[openId]);info()};
 const sd=t=>new Date(t+tz*HR);
 const hm=t=>{const d=sd(t);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
 const lt=t=>new Date(t).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
