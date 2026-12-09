@@ -227,6 +227,7 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
 .wblim{font:17px var(--b);color:#c9c2b4;margin:12px 0 0}
 .dact .alt{background:var(--bg2);box-shadow:var(--gild);color:var(--ink)}
 body.wbopen #info{display:none}
+.evcd{margin:-2px 0 8px;font:16px/1.3 var(--b);color:#c9c2b4}
 .bres{margin:8px 0 0;display:inline-block;padding:5px 9px;font:16px/1 var(--b);color:var(--goldhi);background:#0a0d16;box-shadow:0 0 0 1px var(--goldlo)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.zone{display:none}}
 @media(max-width:760px){
@@ -492,7 +493,7 @@ function info(){
 function evPanel(i,h,p){const e=p.ev,c=evc(p),lv=isLive(e);h.textContent=p.name;h.style.color=c;const w=document.createElement('div');
   const sum=k=>{const x=e.rw[k];if(!x)return'–';const gs=[...x.items,...x.table].filter(y=>y.gear),R=['Legendario','Épico','Raro','Poco común','Común'],gb=R.map(r=>gs.find(y=>y.r===r)).find(Boolean),bg=gb&&gb.r+(gb.ch<1?' '+pc(gb.ch):'');const ir=x.items.find(y=>y.iron);return[bg?'Equipo '+bg.toLowerCase():'',ir?esc(ir.n):'',!bg&&!ir&&x.xp?'XP ×'+x.xp:''].filter(Boolean).join('<br>')||'XP'};
   w.innerHTML=`<div class="evtags"><span style="--c:${c}">${p.cat}</span>${p.lvl?`<span>Nivel ${p.lvl}</span>`:''}${p.mins?`<span>${p.mins} min</span>`:''}${e.maxP?`<span>hasta ${e.maxP}</span>`:''}</div>
-  <div class="evnow${lv?' on':''}">${e.sched.length?(lv?'● En curso ahora':'⏱ '+whenTxt(p)):'⚄ '+esc(e.when)}</div>
+  <div class="evnow${lv?' on':''}">${e.sched.length?(lv?'● En curso ahora':'⏱ '+whenTxt(p)):'⚄ '+esc(e.when)}</div>${!e.sched.length&&e.cd?`<div class="evcd">⟳ Tras terminar, no vuelve a salir hasta ${e.cd>=60?(e.cd/60)+' h':e.cd+' min'} después</div>`:''}
   <ul class="evobj">${e.obj.slice(0,3).map(o=>`<li data-i="${OI[o.k]||'•'}">${esc(o.t)}</li>`).join('')}</ul>
   <div class="evmini"><div class="mb"><b>Bronce</b>${sum('b')}</div><div class="ms"><b>Plata</b>${sum('s')}</div><div class="mg"><b>Oro</b>${sum('g')}</div></div>`;
   const b=document.createElement('button');b.className='act';b.style.marginTop='8px';b.textContent='Ver todo';b.onclick=()=>openEv(e);w.append(b);i.append(h,w)}
