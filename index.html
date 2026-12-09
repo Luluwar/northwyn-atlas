@@ -136,7 +136,7 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
 .dact{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .dact button{background:linear-gradient(#a82a3d,var(--crimson) 55%,#6e1624);color:var(--cream);border:0;box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px var(--goldhi),inset 0 0 0 2px var(--out),inset 0 3px 0 #c4485a;padding:10px 20px;font:21px/1 var(--b);cursor:pointer;min-height:44px}
 .dact button:hover{filter:brightness(1.12)}
-#ticker{position:absolute;top:14px;left:14px;right:76px;z-index:3;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+#ticker{position:absolute;top:14px;left:276px;right:76px;z-index:3;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
 #ticker::-webkit-scrollbar{display:none}
 .tclk{flex:none;display:flex;flex-direction:column;justify-content:center;padding:4px 10px;background:#0a0d16e6;box-shadow:var(--gild)}
 .tclk small{font:13px/1 var(--s);color:var(--mute)}.tclk b{font:22px/1 var(--t);color:var(--cream);font-weight:normal;font-variant-numeric:tabular-nums}
@@ -166,10 +166,11 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
 .evobj{margin:8px 0 0;padding:0;list-style:none;font:16px/1.35 var(--s);color:var(--ink)}
 .evobj li{padding-left:20px;position:relative}.evobj li::before{content:attr(data-i);position:absolute;left:0;color:var(--goldhi)}
 .evnow{font:18px/1.2 var(--b);color:var(--goldhi);margin:2px 0 4px}.evnow.on{color:#ff8f99}
-.wbbtn{position:relative;flex:none;background:linear-gradient(#3a1420,#1a0d14);border:0;color:#ffb3ba;font:20px/1 var(--b);padding:9px 14px;min-height:40px;cursor:pointer;box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px #e46a74,inset 0 0 0 2px var(--out)}
-.wbbtn:hover,.wbbtn[aria-pressed=true]{color:var(--cream);background:linear-gradient(#a82a3d,#6e1624)}
-.wbbtn .tb{position:absolute;top:-7px;right:-3px;font:13px/1 var(--b);padding:3px 4px;background:#0a0d16;color:#ffd27a;box-shadow:0 0 0 1px var(--goldlo)}
-.wbbtn .tb.on{top:3px;right:3px;width:10px;height:10px;padding:0;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px var(--out),0 0 8px #ff4d5e;animation:tkp 1.2s ease-in-out infinite}
+.wbbtn{position:absolute;top:12px;left:14px;z-index:4;display:flex;align-items:center;gap:10px;width:250px;padding:6px 12px 6px 6px;border:0;cursor:pointer;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(100deg,#5a1624,#2a0b14 70%);box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px var(--goldhi),inset 0 0 0 2px var(--out),0 6px 18px #000a}
+.wbbtn:hover{filter:brightness(1.15)}.wbbtn[aria-pressed=true]{box-shadow:0 0 0 1px var(--out),inset 0 0 0 2px #ff8f99,0 6px 18px #000a}
+.wbp{flex:none;width:50px;height:50px;border-radius:50%;background:radial-gradient(#3a1420,#0d111e);box-shadow:0 0 0 2px #e46a74,0 0 0 4px var(--out);display:grid;place-items:center;overflow:hidden}.wbp img{width:46px;height:46px;object-fit:contain}
+.wbt{min-width:0}.wbt small{display:block;font:13px/1 var(--b);color:#ff8f99;letter-spacing:.04em;text-transform:uppercase}.wbt b{display:block;font:19px/1.1 var(--t);font-weight:normal;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 2px}.wbt em{font:17px/1 var(--b);font-style:normal;color:var(--goldhi);font-variant-numeric:tabular-nums}
+.wbbtn.on{animation:tkp 1.4s ease-in-out infinite}.wbbtn.on .wbp{box-shadow:0 0 0 2px #ff4d5e,0 0 0 4px var(--out),0 0 14px #ff4d5e}.wbbtn.on em{color:#fff}
 .wbk{background:linear-gradient(#2a1018e6,#160a10e6)}.wbk .sk{width:auto;height:auto;background:none;box-shadow:none;transform:none;color:#ff8f99;font:20px/1 var(--b)}
 .wbk small{color:#e46a74}.tsep{flex:none;width:2px;margin:4px 2px;background:var(--line)}
 .wbwin{position:absolute;top:66px;left:14px;z-index:6;width:min(900px,calc(100% - 90px));height:min(660px,calc(100% - 84px));display:grid;grid-template-rows:auto 1fr;background:#0b0e19;box-shadow:var(--frame),0 18px 50px #000d;animation:infoin .25s ease-out;overflow:hidden}
@@ -235,15 +236,15 @@ body.wbopen #info{display:none}
   #tabs{flex-basis:100%}
   main{grid-template-columns:1fr}
   #view{height:62vh;min-height:360px}
-  #ticker{right:66px;top:10px;left:10px}
-  .wbbtn{order:2;margin-left:auto;font-size:17px;padding:7px 10px}.wbwin{left:6px;top:58px;width:calc(100% - 12px);height:calc(100% - 66px)}.wbgrid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.wblist{flex-direction:row;overflow-x:auto;padding:8px}.wbr{flex:none;width:200px}.wbhero img{width:96px;height:96px}.wbhero h3{font-size:32px}.wbloc{grid-template-columns:1fr}.wbaa{grid-template-columns:1fr}.wbhead p{display:none}.tk small{display:none}
+  #ticker{right:66px;top:76px;left:10px}.wbbtn{top:10px;left:10px;width:calc(100% - 86px)}
+.wbwin{left:6px;top:58px;width:calc(100% - 12px);height:calc(100% - 66px)}.wbgrid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.wblist{flex-direction:row;overflow-x:auto;padding:8px}.wbr{flex:none;width:200px}.wbhero img{width:96px;height:96px}.wbhero h3{font-size:32px}.wbloc{grid-template-columns:1fr}.wbaa{grid-template-columns:1fr}.wbhead p{display:none}.tk small{display:none}
   .medals{grid-template-columns:1fr}
   aside{box-shadow:inset 0 2px 0 var(--out),inset 0 3px 0 var(--bronze),inset 0 5px 0 var(--out)}
 }
 </style>
 </head>
 <body>
-<header><h1><img src="img/northwyn-logo.png" alt="Northwyn" width="1024" height="206"><span>Atlas</span></h1><nav id="tabs" aria-label="Regiones"></nav><button id="wbbtn" class="wbbtn" aria-pressed="false" aria-controls="wbwin">☠ Jefes de mundo<span class="tb" hidden></span></button></header>
+<header><h1><img src="img/northwyn-logo.png" alt="Northwyn" width="1024" height="206"><span>Atlas</span></h1><nav id="tabs" aria-label="Regiones"></nav></header>
 <div id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle"><div class="sh"></div><div class="pn" id="dpanel"></div></div>
 <main>
 <section id="view">
@@ -254,6 +255,7 @@ body.wbopen #info{display:none}
   </defs><g id="base"></g><g id="evareas" aria-hidden="true"></g><g id="pins"></g><g id="evmarks"></g><g id="timers"></g><g id="labels"></g></svg>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="zone" id="zone" aria-hidden="true"><small>Región</small><b></b></div>
+  <button id="wbbtn" class="wbbtn" aria-pressed="false" aria-controls="wbwin" title="Abrir la ventana de Jefes de mundo"><span class="wbp"><img alt=""></span><span class="wbt"><small>☠ Jefes de mundo</small><b></b><em></em></span></button>
   <div id="ticker" aria-label="Próximos eventos con horario"></div>
   <div id="wbwin" class="wbwin" hidden role="dialog" aria-label="Jefes de mundo"><div class="wbhead"><h2>☠ Jefes de mundo</h2><p>Uno cada 3 horas, por turnos: cada jefe vuelve unas 18 horas después, a otra hora.</p></div><button class="x" aria-label="Cerrar">×</button><div class="wbgrid"><div id="wblist" class="wblist"></div><div id="wbdet" class="wbdet"></div></div></div>
   <div id="tools"><button class="btn" id="plus" aria-label="Acercar">+</button><button class="btn" id="minus" aria-label="Alejar">−</button><button class="btn" id="reset" aria-label="Encuadrar mapa">⤢</button></div>
@@ -608,7 +610,7 @@ function wbDetail(){const e=wbSel,W=WBD[e.id]||{},D=$('wbdet'),[n,ep]=wbName(e),
   bindPane(e);D.scrollTop=0;wbTick()}
 function bindPane(e){const g=$('wbpane').querySelector('[data-k=go]');if(g)g.onclick=()=>goPoint(e)}
 function goPoint(e){wbClose();goMap(e,0);const b=e.boss;if(!b||e.areas[0].map!==cur)return;const[x,y]=pos(b);flyTo([x-110,y-70,220,140],750)}
-function wbBadge(){const o=wbOrder().filter(x=>x.t).sort((x,y)=>x.t-y.t)[0],b=$('wbbtn').querySelector('.tb');if(!o){b.hidden=true;return}const on=o.t<=Date.now();b.hidden=!on&&o.t-Date.now()>HR;b.className='tb'+(on?' on':'');b.textContent=on?'':Math.max(1,Math.round((o.t-Date.now())/6e4))+'m'}
+function wbBadge(){const o=wbOrder().filter(x=>x.t).sort((x,y)=>x.t-y.t)[0],B=$('wbbtn');if(!o)return;const now=Date.now(),on=o.t<=now,im=B.querySelector('img'),src=WBD[o.e.id]?.img||'';if(im.getAttribute('src')!==src)im.src=src;B.querySelector('b').textContent=(WBN[o.e.id]||o.e.name).split(',')[0];B.querySelector('em').textContent=on?'¡En curso!':until(o.t).replace(/^en /,'en ')+' · '+hm(o.t);B.classList.toggle('on',on)}
 $('wbbtn').onclick=()=>wbOn?wbClose():wbOpen();$('wbwin').querySelector('.x').onclick=wbClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wbOn&&!openId){e.stopImmediatePropagation();wbClose()}},true);
 const isLive=e=>{if(!e.sched.length)return false;const t=occ(e,1)[0];return!!t&&t<=Date.now()};
@@ -616,8 +618,7 @@ function regionState(m){const now=Date.now();let soon=0,on=false;for(const e of 
 let tkRefs=[];
 function ticker(){const all=SCH.map(e=>({e,t:occ(e,1)[0]})).filter(x=>x.t).sort((a,b)=>a.t-b.t),g=$('ticker');g.replaceChildren();tkRefs=[];
   const c=document.createElement('div');c.className='tclk';c.innerHTML='<small>Servidor</small><b id="sclock"></b>';g.append(c);
-  const wb=all.find(x=>x.e.k==='WorldBoss'),list=all.filter(x=>x.e.k!=='WorldBoss');
-  if(wb){const{e,t}=wb,b=document.createElement('button');b.className='tk wbk';b.style.setProperty('--c',evc(e));b.innerHTML=`<i class="sk">☠</i><span><small>Jefe de mundo</small><b>${esc(WBN[e.id]||e.name)}</b></span><em></em>`;b.title='Abrir la ventana de Jefes de mundo';b.onclick=()=>wbOpen(e);g.append(b);tkRefs.push({b,e,t});const s=document.createElement('span');s.className='tsep';g.append(s)}
+  const list=all.filter(x=>x.e.k!=='WorldBoss');
   for(const{e,t}of list){const b=document.createElement('button');b.className='tk';b.style.setProperty('--c',evc(e));
     b.innerHTML=`<i></i><span><b>${esc(e.name)}</b><small>${regs(e)[0]}${e.lvl?' · Nv '+e.lvl:''}</small></span><em></em>`;
     b.title=`${e.name} · ${dayLbl(t)} a las ${hm(t)} del servidor (${lt(t)} tu hora)`;b.onclick=()=>goMap(e,0);g.append(b);tkRefs.push({b,e,t})}
