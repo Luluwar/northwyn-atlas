@@ -204,8 +204,8 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
 .wbtabs button:hover{color:var(--cream)}.wbtabs button[aria-selected=true]{color:var(--goldhi);border-bottom-color:var(--goldhi)}
 .wbpane{padding:16px 20px 22px;font:18px/1.4 var(--s);color:#e6dfd0}
 .wbpane h4{font:20px/1 var(--t);color:var(--gold);margin:16px 0 8px}.wbpane h4:first-child{margin-top:0}
-.wbloc{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center}
-.wbmm{position:relative;width:180px;height:180px;background-color:#05060c;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:var(--frame)}
+.wbloc{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:center}
+.wbmm{position:relative;width:260px;height:184px;background:#05060c;box-shadow:var(--frame);overflow:hidden}.wbmm svg{display:block;width:100%;height:100%}.wbmm svg image{image-rendering:pixelated}
 .wbmm i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px #fff,0 0 0 4px #09060b,0 0 16px #ff4d5e;animation:tkp 1.2s ease-in-out infinite}
 .wbmm span{position:absolute;inset:auto 0 0;padding:3px 6px;font:13px/1 var(--b);color:#c9c2b4;background:#000a}
 .wbloc dl{margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:18px/1.25 var(--s)}.wbloc dt{color:#a9a294}.wbloc dd{margin:0;color:var(--cream)}
@@ -582,8 +582,8 @@ function wbTick(){const now=Date.now();let stale=false;
   if(stale)wbList()}
 const wkCount=e=>{let n=0;for(let d=0;d<7;d++)for(const s of e.sched)if(s.every)n+=Math.floor(1440/s.every);else if(!s.d||s.d.includes(d))n+=(s.t||[]).length;return n};
 function wbPane(e){const a=e.areas[0],W=WBD[e.id]||{},bp=e.boss||{x:a.x,y:a.y},z=nearPoi({map:a.map,x:bp.x,y:bp.y});
-  if(wbTab==='loc'){const k=180/110,img=IMG[a.map];
-    return`<div class="wbloc"><div class="wbmm" style="background-image:url('${img}');background-size:${512*k}px;background-position:${-(bp.x*k-90)}px ${-(bp.y*k-90)}px"><i></i><span>Vista desde arriba</span></div>
+  if(wbTab==='loc'){const[cx,cy]=pos(bp),W2=300,H2=212,c=[[0,0],[512,0],[512,512],[0,512]].map(([x,y])=>pos({x,y}));
+    return`<div class="wbloc"><div class="wbmm"><svg viewBox="${cx-W2/2} ${cy-H2/2} ${W2} ${H2}" aria-hidden="true"><polygon points="${pts(c)}" fill="#121729"/><image href="${IMG[a.map]}" x="0" y="0" width="512" height="512" preserveAspectRatio="none" transform="matrix(1.673828 0.84375 -1.673828 0.84375 917 60)"/><polygon points="${pts(c)}" fill="none" stroke="#e4ab52" stroke-opacity=".6" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="14" fill="#ff4d5e" fill-opacity=".25" class="halo"/><circle cx="${cx}" cy="${cy}" r="6" fill="#ff4d5e" stroke="#fff" stroke-width="2"/></svg><span>Mismo ángulo que el mapa</span></div>
     <div><dl><dt>Mapa</dt><dd>${a.map}</dd>${z?`<dt>Zona</dt><dd>Cerca de ${esc(z)}</dd>`:''}<dt>Punto</dt><dd>X ${bp.x} · Y ${bp.y}</dd><dt>Arena</dt><dd>${a.r} casillas de radio</dd></dl>
     <button class="wbgo" data-k="go">Ir al punto exacto</button></div></div>
     <h4>Próximas veces</h4><div class="wbtimes">${occ(e,3).map(t=>`<span>${dayLbl(t)} ${hm(t)}<small>${t<=Date.now()?'en curso':until(t)}</small></span>`).join('')}</div>`}
