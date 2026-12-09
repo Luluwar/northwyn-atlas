@@ -166,6 +166,25 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
 .evobj{margin:8px 0 0;padding:0;list-style:none;font:16px/1.35 var(--s);color:var(--ink)}
 .evobj li{padding-left:20px;position:relative}.evobj li::before{content:attr(data-i);position:absolute;left:0;color:var(--goldhi)}
 .evnow{font:18px/1.2 var(--b);color:var(--goldhi);margin:2px 0 4px}.evnow.on{color:#ff8f99}
+.wbbtn{position:relative;flex:none;background:linear-gradient(#3a1420,#1a0d14);border:0;color:#ffb3ba;font:20px/1 var(--b);padding:9px 14px;min-height:40px;cursor:pointer;box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px #e46a74,inset 0 0 0 2px var(--out)}
+.wbbtn:hover,.wbbtn[aria-pressed=true]{color:var(--cream);background:linear-gradient(#a82a3d,#6e1624)}
+.wbbtn .tb{position:absolute;top:-7px;right:-3px;font:13px/1 var(--b);padding:3px 4px;background:#0a0d16;color:#ffd27a;box-shadow:0 0 0 1px var(--goldlo)}
+.wbbtn .tb.on{top:3px;right:3px;width:10px;height:10px;padding:0;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px var(--out),0 0 8px #ff4d5e;animation:tkp 1.2s ease-in-out infinite}
+.wbk{background:linear-gradient(#2a1018e6,#160a10e6)}.wbk .sk{width:auto;height:auto;background:none;box-shadow:none;transform:none;color:#ff8f99;font:20px/1 var(--b)}
+.wbk small{color:#e46a74}.tsep{flex:none;width:2px;margin:4px 2px;background:var(--line)}
+.wbwin{position:absolute;top:70px;left:14px;z-index:6;width:min(760px,calc(100% - 90px));max-height:calc(100% - 90px);overflow:auto;background:linear-gradient(#141827f8,#0d111ef8);box-shadow:var(--frame),0 16px 40px #000c;padding:16px 18px 18px;animation:infoin .25s ease-out}
+.wbwin .x{position:absolute;top:6px;right:6px;width:40px;height:40px;background:none;border:0;color:var(--mute);font:28px/1 var(--b);cursor:pointer}.wbwin .x:hover{color:var(--cream)}
+.wbwin h2{margin:0;font:30px/1 var(--t);color:#ff8f99}.wbsub{margin:6px 40px 14px 0;color:var(--mute);font:16px/1.3 var(--s)}
+.wbgrid{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.wblist{display:flex;flex-direction:column;gap:6px}
+.wbr{display:flex;align-items:center;gap:10px;text-align:left;background:#0a0d16;border:0;box-shadow:0 0 0 1px #2a2f44;padding:8px 10px;color:var(--ink);font:inherit;cursor:pointer}
+.wbr:hover{box-shadow:0 0 0 1px var(--c)}.wbr.on{box-shadow:0 0 0 1px var(--out),inset 0 0 0 1px var(--goldhi),inset 0 0 0 2px var(--out);background:var(--navy)}
+.wbr i{font-style:normal;color:#ff8f99;font-size:18px}.wbr span{flex:1}.wbr b{display:block;font:17px/1.05 var(--b);font-weight:normal;color:var(--cream)}.wbr small{font:13px/1.2 var(--s);color:var(--mute)}
+.wbr em{font:17px/1 var(--t);font-style:normal;color:var(--goldhi);white-space:nowrap}
+.wbr.live{background:linear-gradient(#a82a3d,#6e1624);animation:tkp 1.6s ease-in-out infinite}.wbr.live em,.wbr.live small{color:var(--cream)}
+.wbdet h3{margin:0;border:0;padding:0;font:26px/1.05 var(--t)}.wbev{margin:2px 0 10px;color:var(--mute);font:16px var(--s)}
+.wbdet h4{font:19px/1 var(--t);color:var(--gold);margin:14px 0 8px}
+.wbdet .dact{margin-top:14px}.dact .alt{background:var(--bg2);box-shadow:var(--gild);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.zone{display:none}}
 @media(max-width:760px){
   h1 img{height:32px}h1 span{font-size:28px}
@@ -174,14 +193,15 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
   #tabs{flex-basis:100%}
   main{grid-template-columns:1fr}
   #view{height:62vh;min-height:360px}
-  #ticker{right:66px;top:10px;left:10px}.tk small{display:none}
+  #ticker{right:66px;top:10px;left:10px}
+  .wbbtn{order:2;margin-left:auto;font-size:17px;padding:7px 10px}.wbwin{left:8px;top:60px;width:calc(100% - 16px)}.wbgrid{grid-template-columns:1fr}.tk small{display:none}
   .medals{grid-template-columns:1fr}
   aside{box-shadow:inset 0 2px 0 var(--out),inset 0 3px 0 var(--bronze),inset 0 5px 0 var(--out)}
 }
 </style>
 </head>
 <body>
-<header><h1><img src="img/northwyn-logo.png" alt="Northwyn" width="1024" height="206"><span>Atlas</span></h1><nav id="tabs" aria-label="Regiones"></nav></header>
+<header><h1><img src="img/northwyn-logo.png" alt="Northwyn" width="1024" height="206"><span>Atlas</span></h1><nav id="tabs" aria-label="Regiones"></nav><button id="wbbtn" class="wbbtn" aria-pressed="false" aria-controls="wbwin">☠ Jefes de mundo<span class="tb" hidden></span></button></header>
 <div id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle"><div class="sh"></div><div class="pn" id="dpanel"></div></div>
 <main>
 <section id="view">
@@ -193,6 +213,7 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="zone" id="zone" aria-hidden="true"><small>Región</small><b></b></div>
   <div id="ticker" aria-label="Próximos eventos con horario"></div>
+  <div id="wbwin" class="wbwin" hidden role="dialog" aria-label="Jefes de mundo"><button class="x" aria-label="Cerrar">×</button><h2>Jefes de mundo</h2><p class="wbsub">Uno cada 3 horas (00:00, 03:00… 21:00 del servidor), de menor a mayor nivel: cada jefe vuelve unas 18 horas después, a otra hora.</p><div class="wbgrid"><div id="wblist" class="wblist"></div><div id="wbdet" class="wbdet"></div></div></div>
   <div id="tools"><button class="btn" id="plus" aria-label="Acercar">+</button><button class="btn" id="minus" aria-label="Alejar">−</button><button class="btn" id="reset" aria-label="Encuadrar mapa">⤢</button></div>
   <div id="info"><h2>Elige un punto</h2><p>Toca un marcador o un nombre de la lista.</p></div>
 </section>
@@ -353,9 +374,9 @@ function drawList(){
   const all=map().pois,n=all.filter(p=>done[key(p)]).length;
   $('pdone').textContent=n;$('ptot').textContent=`/ ${all.length} completados en ${cur}`;$('pbar').style.width=(all.length?n/all.length*100:0)+'%';
   if(!vis.length&&!bosses().length&&!events().length){const e=document.createElement('div');e.className='empty';e.textContent='Nada coincide con los filtros.';l.append(e);return}
-  const evs=events().filter((e,i,a)=>a.findIndex(x=>x.name===e.name)===i).sort((a,b)=>(b.k==='WorldBoss')-(a.k==='WorldBoss')||(a.lvl||0)-(b.lvl||0)||a.name.localeCompare(b.name,'es'));
-  if(evs.length){const h=document.createElement('h3');h.textContent=`Eventos · ${evs.length}`;l.append(h);
-    for(const p of evs){const b=document.createElement('button');b.className='ev'+(p===selected?' on':'');b.setAttribute('aria-pressed',p===selected);const i=document.createElement('span');i.className='ic';i.style.color=evc(p);i.textContent='⚑';const t=document.createElement('span');t.innerHTML=`${p.name} <small>${p.cat}${p.lvl?' · Nv '+p.lvl:''}${p.ev.sched.length?' · '+whenTxt(p):''}</small>`;b.append(i,t);b.onclick=()=>listToggle(p);b.onpointerenter=()=>{hover=p;drawLabels()};b.onpointerleave=()=>{if(hover===p){hover=null;drawLabels()}};l.append(b)}}
+  const evAll=events().filter((e,i,a)=>a.findIndex(x=>x.name===e.name)===i).sort((a,b)=>(a.lvl||0)-(b.lvl||0)||a.name.localeCompare(b.name,'es'));
+  for(const[ttl,evs]of[['Jefe de mundo',evAll.filter(p=>p.k==='WorldBoss')],['Eventos',evAll.filter(p=>p.k!=='WorldBoss')]]){if(!evs.length)continue;const h=document.createElement('h3');h.textContent=evs.length>1?`${ttl} · ${evs.length}`:ttl;l.append(h);
+    for(const p of evs){const b=document.createElement('button');b.className='ev'+(p===selected?' on':'');b.setAttribute('aria-pressed',p===selected);const i=document.createElement('span');i.className='ic';i.style.color=evc(p);i.textContent=p.k==='WorldBoss'?'☠':'⚑';const t=document.createElement('span');t.innerHTML=`${p.k==='WorldBoss'?esc(WBN[p.ev.id]||p.name):p.name} <small>${p.k==='WorldBoss'&&WBN[p.ev.id]!==p.name?esc(p.name)+' · ':''}${p.cat}${p.lvl?' · Nv '+p.lvl:''}${p.ev.sched.length?' · '+whenTxt(p):''}</small>`;b.append(i,t);b.onclick=()=>listToggle(p);b.onpointerenter=()=>{hover=p;drawLabels()};b.onpointerleave=()=>{if(hover===p){hover=null;drawLabels()}};l.append(b)}}
   const bs=bosses();if(bs.length){const h=document.createElement('h3');h.textContent=bs.length>1?`Jefe · ${bs.length} lugares`:'Jefe';l.append(h);
     for(const p of bs){const b=document.createElement('button');b.className='boss'+(p===selected?' on':'');b.setAttribute('aria-pressed',p===selected);const i=document.createElement('span');i.className='ic';i.textContent='☠';const t=document.createElement('span');t.innerHTML=`${p.name} <small>Nv ${p.lvl} · ${p.where}</small>`;b.append(i,t);b.onclick=()=>listToggle(p);b.onpointerenter=()=>{hover=p;drawLabels()};b.onpointerleave=()=>{if(hover===p){hover=null;drawLabels()}};l.append(b)}}
   for(const[title,grp]of[['Secretos',vis.filter(p=>p.bSecret)],['Puntos de interés',vis.filter(p=>!p.bSecret)]]){
@@ -491,11 +512,36 @@ function dayLbl(t){const a=sd(t),b=sd(Date.now()),k=Math.round((Date.UTC(a.getUT
 function whenTxt(p){const e=p.ev;if(!e||!e.sched.length)return p.when;const t=occ(e,1)[0];return t?`${t<=Date.now()?'en curso':dayLbl(t)+' a las '+hm(t)+' ('+until(t)+')'}`:p.when}
 const regs=e=>[...new Set(e.areas.map(a=>a.map))];
 const SCH=EVD.filter(e=>e.sched.length);
+const WB=EVD.filter(e=>e.k==='WorldBoss').sort((a,b)=>a.lvl-b.lvl);
+const WBN={TrollKing:'Mossjaw, el Rey Trol',TheWhiteout:'Hrimvald, el Wyrm de Escarcha',TheGreatTempest:'Thalgor, el Leviatán de la Tormenta',TheEruption:'Pyrathos, el Draco de Ceniza',NightOfBells:'Vharoth, el Wyrm de las Tumbas',TheAbyssWakes:'Gorgath, la Fauce Profunda'};
+const nearPoi=a=>{const m=maps.find(m=>m.map===a.map);if(!m)return'';let b=null,d=1e9;for(const p of m.pois){if(p.bSecret)continue;const k=Math.hypot(p.x-a.x,p.y-a.y);if(k<d){d=k;b=p}}return b?b.name:''};
+let wbOn=false,wbSel=null,wbRows=[];
+function wbOpen(e){wbOn=true;$('wbwin').hidden=false;$('wbbtn').setAttribute('aria-pressed',true);wbList(e||null);$('wbwin').querySelector('.x').focus()}
+function wbClose(){if(!wbOn)return;wbOn=false;$('wbwin').hidden=true;$('wbbtn').setAttribute('aria-pressed',false)}
+function wbOrder(){const now=Date.now();return WB.map(e=>({e,t:occ(e,1)[0]})).filter(x=>x.t).sort((a,b)=>a.t-b.t)}
+function wbList(pick){const L=$('wblist');L.replaceChildren();wbRows=[];const o=wbOrder();if(!wbSel||pick)wbSel=pick||o[0].e;
+  for(const{e,t}of o){const b=document.createElement('button');b.className='wbr'+(e===wbSel?' on':'');b.style.setProperty('--c',evc(e));
+    b.innerHTML=`<i>☠</i><span><b>${esc(WBN[e.id])}</b><small>${e.areas[0].map} · Nv ${e.lvl}</small></span><em></em>`;b.onclick=()=>{wbSel=e;wbList()};L.append(b);wbRows.push({b,e,t})}
+  wbDetail();wbTick()}
+function wbTick(){const now=Date.now();let stale=false;for(const r of wbRows){const end=r.t+live(r.e);if(end<=now){stale=true;continue}const on=r.t<=now;r.b.classList.toggle('live',on);r.b.querySelector('em').textContent=on?'EN CURSO':until(r.t).replace(/^en /,'')}
+  if(stale)wbList()}
+function wbDetail(){const e=wbSel,a=e.areas[0],nx=occ(e,3),D=$('wbdet'),z=nearPoi(a),g=e.rw.g;
+  const gear=g?[...g.table,...g.items].filter(x=>x.gear).map(x=>`${x.r} ${pc(x.ch)}`).join(' · '):'';
+  D.innerHTML=`<h3 style="color:${evc(e)}">${esc(WBN[e.id])}</h3><p class="wbev">${esc(e.name)}</p>
+  <dl class="kv"><dt>Mapa</dt><dd>${a.map}</dd>${z?`<dt>Zona</dt><dd>Cerca de ${esc(z)}</dd>`:''}<dt>Lugar</dt><dd>X ${a.x} · Y ${a.y} · arena de ${a.r} casillas</dd><dt>Nivel</dt><dd>${e.lvl}</dd><dt>Dura</dt><dd>${e.dur} min · hasta ${e.maxP} jugadores</dd><dt>Recompensas</dt><dd>${e.day} al día · ${e.week} a la semana</dd>${gear?`<dt>Oro</dt><dd>${gear}</dd>`:''}</dl>
+  <h4>Próximas 3 veces</h4><div class="next3">${nx.map(t=>`<span>${dayLbl(t)} ${hm(t)} · ${t<=Date.now()?'en curso':until(t)}</span>`).join('')}</div>
+  <div class="dact"><button data-k="map">Mostrar en el mapa</button><button data-k="all" class="alt">Ver todo</button></div>`;
+  D.querySelector('[data-k=map]').onclick=()=>{wbClose();goMap(e,0)};D.querySelector('[data-k=all]').onclick=()=>openEv(e)}
+function wbBadge(){const o=wbOrder()[0],b=$('wbbtn').querySelector('.tb');if(!o){b.hidden=true;return}const on=o.t<=Date.now();b.hidden=!on&&o.t-Date.now()>HR;b.className='tb'+(on?' on':'');b.textContent=on?'':Math.max(1,Math.round((o.t-Date.now())/6e4))+'m'}
+$('wbbtn').onclick=()=>wbOn?wbClose():wbOpen();$('wbwin').querySelector('.x').onclick=wbClose;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wbOn&&!openId){e.stopImmediatePropagation();wbClose()}},true);
 const isLive=e=>{if(!e.sched.length)return false;const t=occ(e,1)[0];return!!t&&t<=Date.now()};
 function regionState(m){const now=Date.now();let soon=0,on=false;for(const e of SCH){if(!regs(e).includes(m))continue;const t=occ(e,1)[0];if(!t)continue;if(t<=now)on=true;else if(t-now<HR&&(!soon||t<soon))soon=t}return{on,soon}}
 let tkRefs=[];
-function ticker(){const list=SCH.map(e=>({e,t:occ(e,1)[0]})).filter(x=>x.t).sort((a,b)=>a.t-b.t),g=$('ticker');g.replaceChildren();tkRefs=[];
+function ticker(){const all=SCH.map(e=>({e,t:occ(e,1)[0]})).filter(x=>x.t).sort((a,b)=>a.t-b.t),g=$('ticker');g.replaceChildren();tkRefs=[];
   const c=document.createElement('div');c.className='tclk';c.innerHTML='<small>Servidor</small><b id="sclock"></b>';g.append(c);
+  const wb=all.find(x=>x.e.k==='WorldBoss'),list=all.filter(x=>x.e.k!=='WorldBoss');
+  if(wb){const{e,t}=wb,b=document.createElement('button');b.className='tk wbk';b.style.setProperty('--c',evc(e));b.innerHTML=`<i class="sk">☠</i><span><small>Jefe de mundo</small><b>${esc(WBN[e.id]||e.name)}</b></span><em></em>`;b.title='Abrir la ventana de Jefes de mundo';b.onclick=()=>wbOpen(e);g.append(b);tkRefs.push({b,e,t});const s=document.createElement('span');s.className='tsep';g.append(s)}
   for(const{e,t}of list){const b=document.createElement('button');b.className='tk';b.style.setProperty('--c',evc(e));
     b.innerHTML=`<i></i><span><b>${esc(e.name)}</b><small>${regs(e)[0]}${e.lvl?' · Nv '+e.lvl:''}</small></span><em></em>`;
     b.title=`${e.name} · ${dayLbl(t)} a las ${hm(t)} del servidor (${lt(t)} tu hora)`;b.onclick=()=>goMap(e,0);g.append(b);tkRefs.push({b,e,t})}
@@ -503,8 +549,8 @@ function ticker(){const list=SCH.map(e=>({e,t:occ(e,1)[0]})).filter(x=>x.t).sort
 function tick(){const now=Date.now();let stale=false;
   for(const r of tkRefs){const end=r.t+live(r.e);if(end<=now){stale=true;continue}const on=r.t<=now;
     r.b.classList.toggle('live',on);r.b.classList.toggle('soon',!on&&r.t-now<HR);r.b.querySelector('em').textContent=on?'EN CURSO':until(r.t).replace(/^en /,'')}
-  $('sclock').textContent=hm(now);updTimers();
-  if(stale){ticker();tabs();drawAreas()}}
+  $('sclock').textContent=hm(now);updTimers();if(wbOn)wbTick();
+  if(stale){ticker();tabs();drawAreas()}wbBadge()}
 function updTimers(){const g=$('timers');g.replaceChildren();if(!$('evon').checked)return;const s=scale(),now=Date.now();
   for(const p of events()){const e=p.ev;if(!e.sched.length)continue;const t=occ(e,1)[0];if(!t||t-now>3*HR)continue;const on=t<=now,[x,y]=pos(p),fs=15*s;
     const gg=el('g',{class:'tmr'+(on?' on':'')},g),r=el('rect',{fill:on?'#901f30':'#0d111ef0',stroke:on?'#ff8f99':evc(p),'stroke-width':1.2*s},gg);
