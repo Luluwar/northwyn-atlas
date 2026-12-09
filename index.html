@@ -226,6 +226,7 @@ h3{font:22px var(--t);color:var(--gold);margin:16px 0 6px;padding-bottom:4px;bor
 .wblim{font:17px var(--b);color:#c9c2b4;margin:12px 0 0}
 .dact .alt{background:var(--bg2);box-shadow:var(--gild);color:var(--ink)}
 body.wbopen #info{display:none}
+.bres{margin:8px 0 0;display:inline-block;padding:5px 9px;font:16px/1 var(--b);color:var(--goldhi);background:#0a0d16;box-shadow:0 0 0 1px var(--goldlo)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.zone{display:none}}
 @media(max-width:760px){
   h1 img{height:32px}h1 span{font-size:28px}
@@ -464,7 +465,7 @@ function info(){
   if(!selected){h.textContent='Elige un punto';q.textContent='Toca un marcador o un nombre de la lista.';i.append(h,q);return}
   const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','Quitar selección');x.onclick=unpick;i.append(x);
   const p=selected;if(p.bEvent){i.classList.add('evinfo');evPanel(i,h,p);return}
-  if(p.bBoss){h.textContent=p.name;h.style.color='#ff8f99';q.textContent=`☠ Jefe · Nivel ${p.lvl} · ${p.where} · X ${p.x} · Y ${p.y}`;i.append(h,q);return}
+  if(p.bBoss){h.textContent=p.name;h.style.color='#ff8f99';q.textContent=`☠ Jefe · Nivel ${p.lvl} · ${p.where} · X ${p.x} · Y ${p.y}`;const rs=document.createElement('p');rs.className='bres';rs.textContent='⟳ Reaparece 5 minutos después de morir';i.append(h,q,rs);return}
   const d=!!done[key(p)];h.textContent=p.name;if(p.bSecret)h.style.color='var(--goldhi)';
   q.textContent=`${p.bSecret?'★ Secreto':'◆ Punto de interés'} · X ${p.x} · Y ${p.y}`;
   const b=document.createElement('button');b.className='act'+(d?' undo':'');b.textContent=d?'Desmarcar':'Marcar completado';
